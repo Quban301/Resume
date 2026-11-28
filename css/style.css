@@ -2918,7 +2918,7 @@ html.crt body::after {
 
 /* ============ PRELOADER ============ */
 /* A boot screen: always dark, whatever the site theme. Green light streaks around a blob of goo; when the site is
-   ready everything explodes outward (the canvas draws the blast, this fades the screen away behind it). */
+   ready everything explodes outward on the canvas, and only after that does the screen fade away to the site. */
 html.preloading {
   overflow: hidden;
 }
@@ -2930,15 +2930,15 @@ html.preloading {
   place-items: center;
   background: #020604;
   transition:
-    opacity .6s ease .3s,
-    transform .9s cubic-bezier(.2, .7, .3, 1),
-    visibility 0s linear .9s;
-  animation: preloaderFailsafe 0s linear 8s forwards;
+    opacity .55s ease,
+    transform .55s cubic-bezier(.2, .7, .3, 1),
+    visibility 0s linear .55s;
+  animation: preloaderFailsafe 0s linear 20s forwards;
 }
 .preloader.done {
   opacity: 0;
   visibility: hidden;
-  transform: scale(1.35);
+  transform: scale(1.12);
   pointer-events: none;
 }
 .preloader__fx {

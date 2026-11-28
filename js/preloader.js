@@ -1,13 +1,10 @@
-/* Preloader: an animated loading screen that stays up until the page, the fonts and the guestbook data are all ready,
-   so the guestbook is already filled in by the time someone scrolls to it. It deliberately says nothing about what it
-   is waiting for. It never blocks for long: after MAX ms it lets go regardless and the guestbook finishes in the background.
+/* Preloader: an animated loading screen. The site opens only when BOTH the loading (page, fonts, guestbook data) and the
+   whole animation (intro, then explosion) have finished. It deliberately says nothing about what it is waiting for.
+   Loading never holds it for more than MAX ms: the guestbook then finishes in the background.
    Other scripts use window.Preload:  Preload.track("guestbook", promise)  and  Preload.ready (resolves once it is gone). */
 (() => {
   const root = document.documentElement, el = document.getElementById("preloader");
-  // The full boot animation plays on the first load of a visit; later loads in the same tab get a quick version.
-  let seen = false;
-  try { seen = !!sessionStorage.getItem("qm.boot"); sessionStorage.setItem("qm.boot", "1"); } catch {}
-  const MIN = seen ? 900 : 2600, MAX = 4000, t0 = performance.now(); // MIN lets the animation play even when everything is cached
+  const MIN = 900, MAX = 4000, t0 = performance.now(); // MIN is only used when there is no moving animation to wait for
   let release;
   const ready = new Promise((r) => (release = r));
   window.Preload = { ready, track() {} };
@@ -25,9 +22,16 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
   (async () => {
     await Promise.race([Promise.all(wanted.map((n) => slots[n])), wait(MAX - (performance.now() - t0))]);
-    await wait(MIN - (performance.now() - t0));
-    el.classList.add("done");
-    await wait(950); // let the explosion and fade finish (also covers reduced motion, where transitions are skipped)
+    const fx = window.Preload.fx; // set by preloader-fx.js; absent for reduced motion or if it failed to load
+    if (fx) {
+      // The timeouts only matter if frames stop coming (a background tab): animation callbacks pause there.
+      await Promise.race([fx.intro, wait(8000)]);
+      await Promise.race([fx.explode(), wait(4000)]);
+    } else {
+      await wait(MIN - (performance.now() - t0));
+    }
+    el.classList.add("done"); // the explosion has played out: now fade the screen away
+    await wait(600);
     el.remove(); root.classList.remove("preloading"); release();
     window.dispatchEvent(new Event("preloaded"));
   })();

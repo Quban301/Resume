@@ -1,0 +1,5 @@
+# Search engines may crawl everything. /guestbook/ keeps itself out of results with its own noindex tag.
+User-agent: *
+Allow: /
+
+Sitemap: https://quban.pages.dev/sitemap.xml

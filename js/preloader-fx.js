@@ -5,7 +5,7 @@
   const el = document.getElementById("preloader"), cv = el && el.querySelector(".preloader__fx");
   if (!cv) return;
   const g = cv.getContext("2d"), reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const BG = "#020604", COLORS = ["181,255,92", "61,220,132", "45,212,191", "140,255,122"], BOOM = 850;
+  const BG = "#020604", COLORS = ["181,255,92", "61,220,132", "45,212,191", "140,255,122"], INTRO = 2.8, BOOM = 900; // seconds of intro, ms of explosion
   let W = 0, H = 0, cx = 0, cy = 0, M = 0;
 
   const size = () => {
@@ -133,11 +133,21 @@
 
   if (reduce) { draw(3, 0); addEventListener("resize", () => draw(3, 0)); return; } // one still frame, no motion
 
-  const t0 = performance.now(); let doneAt = 0;
+  // preloader.js waits on these two, so the site only opens once the whole animation has actually played.
+  let introDone, boomDone, boomWanted = false;
+  const intro = new Promise((r) => (introDone = r)), exploded = new Promise((r) => (boomDone = r));
+  if (window.Preload) window.Preload.fx = { intro, explode() { boomWanted = true; return exploded; } };
+
+  let t0 = 0, boomAt = 0;
   const frame = (now) => {
     if (!el.isConnected) return; // the preloader removes itself once it has faded
-    if (!doneAt && el.classList.contains("done")) doneAt = now;
-    draw((now - t0) / 1000, doneAt ? Math.min(1, (now - doneAt) / BOOM) : 0);
+    if (!t0) t0 = now;           // clock starts at the first painted frame, so busy page scripts can't eat the intro
+    const t = (now - t0) / 1000;
+    if (t >= INTRO) introDone();
+    if (boomWanted && !boomAt) boomAt = now;
+    const boom = boomAt ? Math.min(1, (now - boomAt) / BOOM) : 0;
+    draw(t, boom);
+    if (boom >= 1) boomDone();
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
