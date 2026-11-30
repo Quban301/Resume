@@ -10,10 +10,12 @@
   let toastT;
   const say = (msg) => { toast.textContent = msg; toast.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("show"), 2200); };
 
-  /*  Theme: starts dark; switching detonates from the button  */
+  /*  Theme: follows the system until you pick one; switching detonates from the button  */
   const root = document.documentElement;
   let netColor = null; // cached accent for the canvas, reset whenever the theme changes
   const setTheme = (t) => { root.dataset.theme = t; netColor = null; };
+  let picked = false; // once the visitor uses the toggle, their choice wins for the rest of the visit
+  window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => { if (!picked) setTheme(e.matches ? "light" : "dark"); });
 
   const burst = (x, y) => {
     const el = document.createElement("div");
@@ -30,6 +32,7 @@
   let switching = false;
   const toggleTheme = (ev) => {
     if (switching) return;
+    picked = true;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     const r = $("#themeBtn").getBoundingClientRect();
     const x = ev && ev.clientX ? ev.clientX : r.left + r.width / 2, y = ev && ev.clientY ? ev.clientY : r.top + r.height / 2;

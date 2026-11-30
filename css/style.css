@@ -2922,6 +2922,9 @@ html.crt body::after {
 html.preloading {
   overflow: hidden;
 }
+html.no-preloader .preloader {
+  display: none;
+}
 .preloader {
   position: fixed;
   inset: 0;
@@ -2930,9 +2933,9 @@ html.preloading {
   place-items: center;
   background: #020604;
   transition:
-    opacity .55s ease,
-    transform .55s cubic-bezier(.2, .7, .3, 1),
-    visibility 0s linear .55s;
+    opacity .35s ease,
+    transform .35s cubic-bezier(.2, .7, .3, 1),
+    visibility 0s linear .35s;
   animation: preloaderFailsafe 0s linear 20s forwards;
 }
 .preloader.done {

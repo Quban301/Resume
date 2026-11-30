@@ -8,7 +8,8 @@
   <meta name="author" content="Qhawe Moyo">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://quban.pages.dev/">
-  <meta name="theme-color" content="#f3f1e7">
+  <meta name="theme-color" content="#f3f1e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#07120c" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Qhawe Moyo (Quban) - Software Developer, Johannesburg">
   <meta property="og:description" content="Qhawe Moyo (Quban) is a senior software developer in Johannesburg, South Africa, building web, mobile and API systems with Laravel, ASP.NET, React and AI/RAG.">
   <meta property="og:type" content="profile">
@@ -89,10 +90,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=VT323&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    // Start in the visitor's system theme, set before anything is painted so there is no flash.
+    document.documentElement.dataset.theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <script>
-    // Locks scrolling while the preloader is up. The timeout is a failsafe in case js/preloader.js never loads.
-    document.documentElement.classList.add("preloading");
+    // The boot screen plays on the first load of a visit only: refreshes go straight to the page.
+    // "preloading" locks scrolling while it is up. The timeout is a failsafe in case js/preloader.js never loads.
+    var booted = false;
+    try { booted = !!sessionStorage.getItem("qm.booted"); } catch (e) {}
+    document.documentElement.classList.add(booted ? "no-preloader" : "preloading");
     setTimeout(function () { document.documentElement.classList.remove("preloading"); }, 20000);
   </script>
   <noscript><style>.preloader { display: none; } html.preloading { overflow: auto; }</style></noscript>
@@ -146,11 +154,15 @@
           <span class="glitch" data-text="Qhawe Moyo">Qhawe Moyo</span>
         </h1>
         <p class="hero-role reveal">I build <span class="typed" id="typed"></span><span class="caret">|</span></p>
-        <p class="hero-sub reveal">Known as Quban. A Senior Software Developer in Johannesburg, South Africa, with 6+ years designing, shipping and modernizing web, mobile and backend systems from Laravel &amp; ASP.NET APIs to Android apps, CI/CD and AI/LLM pipelines with RAG.</p>
+        <p class="hero-sub reveal">Also known as Quban. A Senior Software Developer in Johannesburg, South Africa, with 6+ years designing, shipping and modernizing web, mobile and backend systems from Laravel &amp; ASP.NET APIs to Android apps, CI/CD and AI/LLM pipelines with RAG.</p>
         <div class="hero-cta reveal">
           <a class="btn btn-primary magnetic" href="#projects">View projects <span>→</span></a>
           <a class="btn btn-ghost magnetic" href="#contact">Get in touch</a>
           <a class="btn btn-ghost magnetic" href="assets/Q Moyo CV.pdf" download>Resume ↓</a>
+          <a class="btn btn-ghost magnetic" href="https://github.com/Quban301" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            GitHub
+          </a>
         </div>
         <ul class="hero-stats reveal">
           <li><b data-count="6" data-suffix="+">0</b><span>years shipping software</span></li>
@@ -212,7 +224,7 @@
     <!-- PROJECTS -->
     <section id="projects" class="section">
       <div class="section-head reveal"><span class="idx">02</span><h2>Projects</h2><i></i></div>
-      <p class="section-lead reveal">A selection of things I've designed and built, plus anything public on <a href="https://github.com/Quban301" target="_blank" rel="noopener">GitHub</a>. Scroll to develop them.</p>
+      <p class="section-lead reveal">A selection of things I've designed and built, including my public repositories on <a href="https://github.com/Quban301" target="_blank" rel="noopener">GitHub</a>. Scroll to develop them.</p>
       <div id="darkroomHost"></div>
     </section>
 
@@ -275,7 +287,6 @@
           <div class="gb-row"><div class="gb-moods" id="gbMoods" role="radiogroup" aria-label="Mood"></div><span class="muted" id="gbCount">0/240</span></div>
           <input class="gb-hp" name="site" tabindex="-1" aria-hidden="true" autocomplete="off">
           <button type="submit" class="btn btn-primary">Sign the guestbook <span>✎</span></button>
-          <p class="muted gb-note">No links, please</p>
         </form>
         <div class="gb-board">
           <ul class="gb-list" id="gbList" aria-live="polite"></ul>
@@ -331,6 +342,7 @@
   <script src="js/clock.js"></script>
   <script src="js/games.js"></script>
   <script src="js/defender.js"></script>
+  <script src="js/profanity.js"></script>
   <script src="js/guestbook.js"></script>
 </body>
 </html>

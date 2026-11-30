@@ -19,7 +19,9 @@
 
   /*  theme  */
   const root = document.documentElement;
-  $("#theme").addEventListener("click", () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; });
+  let picked = false;
+  window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => { if (!picked) root.dataset.theme = e.matches ? "light" : "dark"; });
+  $("#theme").addEventListener("click", () => { picked = true; root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; });
 
   /*  auth  */
   let tok = null; // { id, exp }
@@ -96,7 +98,8 @@
         el("p", {}, n.msg),
         el("div", { class: "ga-by" }, el("b", {}, n.name), n.t ? new Date(n.t).toLocaleString() : "",
           el("span", { class: "ga-badge " + (n.ok ? "live" : "pending") }, n.ok ? "live" : "pending"),
-          hasLink(n) ? el("span", { class: "ga-badge link" }, "contains a link") : ""),
+          hasLink(n) ? el("span", { class: "ga-badge link" }, "contains a link") : "",
+          window.Profanity && (window.Profanity.flagged(n.name) || window.Profanity.flagged(n.msg)) ? el("span", { class: "ga-badge link" }, "flagged words") : ""),
         el("div", { class: "ga-actions" },
           n.ok ? el("button", { class: "btn btn-ghost", type: "button", onclick: () => act(n, { ok: false }, "Unpublished.") }, "Unpublish")
                : el("button", { class: "btn btn-primary", type: "button", onclick: () => act(n, { ok: true }, "Approved. It is live now.") }, "Approve"),

@@ -9,6 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    // Start in the visitor's system theme, set before anything is painted so there is no flash.
+    document.documentElement.dataset.theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  </script>
   <link rel="stylesheet" href="../css/style.css">
   <style>
     [hidden] {
@@ -235,6 +239,7 @@
   </div>
 
   <script src="../js/data.js"></script>
+  <script src="../js/profanity.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

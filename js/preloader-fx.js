@@ -5,7 +5,7 @@
   const el = document.getElementById("preloader"), cv = el && el.querySelector(".preloader__fx");
   if (!cv) return;
   const g = cv.getContext("2d"), reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const BG = "#020604", COLORS = ["181,255,92", "61,220,132", "45,212,191", "140,255,122"], INTRO = 2.8, BOOM = 900; // seconds of intro, ms of explosion
+  const BG = "#020604", COLORS = ["181,255,92", "61,220,132", "45,212,191", "140,255,122"], INTRO = 1.2, BOOM = 550; // seconds of intro, ms of explosion
   let W = 0, H = 0, cx = 0, cy = 0, M = 0;
 
   const size = () => {
@@ -72,11 +72,11 @@
   }
 
   function draw(t, boom) {
-    const conv = ease(t / 2.6);                                    // 0 = ribbons wide, 1 = gathered round the goo
+    const conv = ease(t / 1.15);                                    // 0 = ribbons wide, 1 = gathered round the goo
     const blast = ease(boom);                                      // 0 -> 1 across the explosion
     const R = M * (0.27 + 0.22 * (1 - conv)) * (1 + blast * 5.5) + Math.sin(t * 2.2) * M * 0.008 * conv;
     const power = (0.5 + 0.5 * conv) * (1 - 0.9 * blast);
-    const grow = ease(t / 1.8);
+    const grow = ease(t / 0.75);
 
     g.globalCompositeOperation = "source-over";
     g.fillStyle = BG; g.fillRect(0, 0, W, H);

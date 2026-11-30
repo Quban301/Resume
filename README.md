@@ -7,11 +7,11 @@ It is a portfolio first and a playground second: a living network background, a 
 ## Highlights
 
 - **Living network background**: a full-page particle network canvas behind everything. It reacts to the cursor, recolours with the theme, and hides a clickable node that starts a game.
-- **Light/dark theme with an explosive reveal**: switching themes detonates from the toggle button using the View Transitions API (with a graceful fallback).
-- **Projects "darkroom"**: scroll-driven gallery where project prints develop on the table, with a loupe lightbox. Curated projects are merged with public, non-fork repos from GitHub.
+- **Light/dark theme with an explosive reveal**: starts in your system theme and follows it until you use the toggle; switching themes detonates from the toggle button using the View Transitions API (with a graceful fallback).
+- **Projects "darkroom"**: scroll-driven gallery where project prints develop on the table, with a loupe lightbox. All projects, GitHub repositories included, are listed by hand in `js/data.js`.
 - **Competency tree**: a procedurally generated SVG tree whose branches grow as you scroll. Falls back to a plain list on small screens.
 - **Nav clock**: sits next to the logo with two faces, each with its own look. Click to swap: split-flap digits, or glowing Roman numerals labelled HORAE / MINUTAE / SECUNDAE (with – for zero).
-- **Preloader**: a console-style boot screen. Ribbons of green light swirl around a blob of living goo (metaballs on a canvas) while the page, fonts and guestbook load behind it, so the guestbook is already filled in. When everything is ready the streaks and goo explode outward and the site appears. The whole animation (intro, then explosion) plays out on every load before the site opens. It shows no text, never blocks for more than a few seconds, stays dark whatever the theme, is a still image for reduced-motion users, and is skipped without JavaScript.
+- **Preloader**: a console-style boot screen. Ribbons of green light swirl around a blob of living goo (metaballs on a canvas) while the page, fonts and guestbook load behind it, so the guestbook is already filled in. When everything is ready the streaks and goo explode outward and the site appears. It plays once per visit (not on refresh), and takes about two seconds: the whole animation plays out before the site opens. It shows no text, never blocks for more than a few seconds, stays dark whatever the theme, is a still image for reduced-motion users, and is skipped without JavaScript.
 - **Command palette**: `Ctrl+K` for navigation, theme, games and secrets.
 - **Experience, skills, education, certifications and contact**, all rendered from one data file.
 
@@ -80,6 +80,7 @@ js/games.js       Sudoku + Typefall
 js/defender.js    Network Defender
 js/preloader.js   loading screen logic (what to wait for, and for how long)
 js/preloader-fx.js  the boot-screen canvas animation
+js/profanity.js   guestbook word filter
 js/guestbook.js   guestbook
 guestbook/        moderation page (served at /guestbook/)
 ```
@@ -92,11 +93,11 @@ No build needed. Serve the folder with any static server, for example:
 npx serve .
 ```
 
-or just open `index.html`. Some features (such as fetching public GitHub repos) need to be served over http.
+or just open `index.html`. Some features (such as the shared guestbook) are best served over http.
 
 ## Customising
 
-Almost everything lives in `js/data.js`: edit your details, projects (title, tagline, accent colour, links), experience, skills and competencies there. The GitHub username used for the darkroom's repo merge is `githubUser`.
+Almost everything lives in `js/data.js`: edit your details, projects (title, tagline, accent colour, links), experience, skills and competencies there. A new GitHub repository does not appear by itself: add it to `projects`.
 
 ## Accessibility and performance
 
@@ -115,7 +116,7 @@ Respects `prefers-reduced-motion` (animations, particle bursts and the achieveme
     "guestbook": {
       ".read": true,
       "$id": {
-        ".write": "auth.uid === 'YOUR_UID' || (!data.exists() && newData.child('ok').val() === false)",
+        ".write": "auth.uid === 'YOUR_UID' || (!data.exists() && (newData.child('ok').val() === false || (newData.child('ok').val() === true && !newData.child('name').val().matches(/.*(fuck|cunt|nigg|faggot|kaffir|asshole|shit|bitch|whore|slut|porn|http|www).*/i) && !newData.child('msg').val().matches(/.*(fuck|cunt|nigg|faggot|kaffir|asshole|shit|bitch|whore|slut|porn|http|www).*/i))))",
         ".validate": "newData.child('name').isString() && newData.child('name').val().length <= 24 && newData.child('msg').isString() && newData.child('msg').val().length <= 240 && !newData.child('msg').val().matches(/.*(http|www\\.).*/)"
       }
     }
@@ -123,7 +124,9 @@ Respects `prefers-reduced-motion` (animations, particle bursts and the achieveme
 }
 ```
 
-Visitors can only create notes, and only with `ok: false`. Only your signed-in account can approve, edit or delete.
+Visitors can only create notes. A note is published straight away (`ok: true`) only if it passes the filter; anything else arrives as `ok: false` for you to review. Only your signed-in account can approve, edit or delete.
+
+**The word filter** is in two places. `js/profanity.js` is the thorough one (it also catches disguises such as `f*u*c*k` or `sh1t`) and its word lists are yours to edit. The `.write` rule above is a shorter backstop that the database enforces even if someone posts without using your page. No filter catches everything, so look through the live notes now and then.
 
 ### Moderating
 

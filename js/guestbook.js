@@ -1,5 +1,6 @@
-/* Guestbook: sign it, and your note is pinned up. With a Firebase endpoint configured, entries are
-   moderated: a new note stays "pending" (visible only to its author) until you flip ok to true. */
+/* Guestbook: sign it, and your note is pinned up. With a Firebase endpoint configured, a note that passes the word
+   filter (js/profanity.js) goes up straight away; one that trips it stays "pending" (visible only to its author)
+   until the owner approves it on /guestbook/. */
 (() => {
   const Site = window.Site, S = Site.S, say = Site.say, esc = Site.esc, store = Site.store;
   const host = document.getElementById("guestbook");
@@ -30,7 +31,7 @@
 
   const local = {
     async list() { return store.get("gb.local", []).map((e) => ({ ...e, ok: true })); },
-    async add(entry) { store.set("gb.local", [...store.get("gb.local", []), entry].slice(-100)); return "local-" + entry.t; }
+    async add(entry) { store.set("gb.local", [...store.get("gb.local", []), entry].slice(-100)); return { key: "local-" + entry.t, ok: true }; }
   };
   const remote = {
     async list() {
@@ -40,9 +41,15 @@
       return o ? Object.entries(o).filter(([, v]) => v && v.ok === true).map(([k, v]) => clean(v, k)).filter(Boolean) : [];
     },
     async add(entry) {
-      const r = await fetch(`${endpoint}/guestbook.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...entry, ok: false }) });
+      const post = (ok) => fetch(`${endpoint}/guestbook.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...entry, ok }) });
+      // Publish at once only if the filter loaded and finds nothing; otherwise hold the note for review.
+      const filter = window.Profanity;
+      let ok = !!filter && !filter.flagged(entry.name) && !filter.flagged(entry.msg);
+      let r = await post(ok);
+      // The database rules have the last word: if they refuse to publish it, submit it for review instead.
+      if (ok && (r.status === 401 || r.status === 403)) { ok = false; r = await post(false); }
       if (!r.ok) throw new Error("post failed");
-      return (await r.json()).name;
+      return { key: (await r.json()).name, ok };
     }
   };
   const db = endpoint ? remote : local;
@@ -74,14 +81,14 @@
     if (wait > 0) return say(`One note a minute, please. ${Math.ceil(wait / 1000)}s to go.`);
     const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
     try {
-      const key = await db.add({ name: entry.name, msg: entry.msg, mood: entry.mood, t: entry.t });
+      const { key, ok } = await db.add({ name: entry.name, msg: entry.msg, mood: entry.mood, t: entry.t });
       lastPost = Date.now(); store.set("gb.last", lastPost);
       entry.k = key;
-      if (endpoint) { mine = [...mine, entry].slice(-10); store.set("gb.mine", mine); } else approved.push(entry);
+      if (ok) approved.push(entry); else { mine = [...mine, entry].slice(-10); store.set("gb.mine", mine); }
       render(); form.reset(); count.textContent = `0/${MAX_MSG}`; mood = 0;
       moods.querySelectorAll("button").forEach((x, i) => x.setAttribute("aria-checked", String(i === 0)));
       Site.achv.unlock("signed"); Site.confetti(innerWidth / 2, innerHeight / 2, 28);
-      say(endpoint ? "📖 Thanks! Your note will appear once it's approved." : "📖 Signed. Thanks for stopping by!");
+      say(ok ? "📖 Signed. Your note is up, thanks for stopping by!" : "📖 Thanks! Your note will appear once it's approved.");
     } catch { say("Couldn't reach the guestbook. Try again in a bit."); }
     btn.disabled = false;
   });

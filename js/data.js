@@ -30,7 +30,7 @@ window.SITE = {
       stack: ["Web", "Backend", "Databases"],
       category: "Web",
       year: "2026",
-      accent: ["#1f9d55", "#a3e635"]
+      accent: ["#4f46e5", "#06b6d4"]
     },
     {
       title: "GTICS Website",
@@ -40,7 +40,7 @@ window.SITE = {
       category: "Integration",
       year: "2026",
       links: {live: "https://www.gtics.co.za/"},
-      accent: ["#3f6212", "#bef264"]
+      accent: ["#db2777", "#f97316"]
     },
     {
       title: "WWISE Academy LMS",
@@ -51,7 +51,7 @@ window.SITE = {
       year: "2026",
       links: {live: "https://wwiseacademy.com/Home"},
       // featured: true,
-      accent: ["#15803d", "#4ade80"]
+      accent: ["#7c3aed", "#ec4899"]
     },
     {
       title: "Android eLearning App + CMS",
@@ -61,7 +61,7 @@ window.SITE = {
       category: "Mobile",
       year: "2025",
       links: {live: "https://play.google.com/store/apps/details?id=com.hawkmobile.pedrosacademy&hl=en-US"},
-      accent: ["#166534", "#d9a441"]
+      accent: ["#047857", "#a3e635"]
     },
     {
       title: "RAG / LLM Pipelines",
@@ -70,7 +70,7 @@ window.SITE = {
       stack: ["LLM", "RAG", "Python", "APIs"],
       category: "AI",
       year: "2021",
-      accent: ["#0d9488", "#a7f3d0"]
+      accent: ["#1e1b4b", "#6366f1"]
     },
     {
       title: "Operational, Finance & Analytics APIs",
@@ -79,7 +79,7 @@ window.SITE = {
       stack: ["Laravel", "REST", "SQL", "Optimization"],
       category: "Backend",
       year: "2025",
-      accent: ["#4d7c0f", "#84cc16"]
+      accent: ["#b45309", "#facc15"]
     },
     {
       title: "Legacy Modernization",
@@ -88,7 +88,7 @@ window.SITE = {
       stack: ["PHP", "Refactoring", "CI/CD", "Git"],
       category: "Backend",
       year: "2025",
-      accent: ["#78350f", "#a3b18a"]
+      accent: ["#7c2d12", "#fb923c"]
     },
     {
       title: "Security Hardening",
@@ -97,8 +97,70 @@ window.SITE = {
       stack: ["Cybersecurity", "Encryption", "Networking"],
       category: "Security",
       year: "2021-24",
-      accent: ["#14532d", "#d4a373"]
+      accent: ["#991b1b", "#334155"]
     },
+
+    // Public GitHub repositories (copied by hand: add new ones here, newest work first)
+    {
+      title: "EISA-Exam",
+      tagline: "Exam preparation platform",
+      description: "An interactive exam-prep platform for the Occupational Certificate: Software Developer (SAQA 118707, NQF 5) EISA. Built from the QCTO curriculum document, the external assessment specification and your study PDFs.",
+      stack: ["JavaScript", "CSS", "HTML", "Batchfile"],
+      category: "Web",
+      year: "2026",
+      links: { repo: "https://github.com/Quban301/EISA-Exam" },
+      accent: ["#075985", "#38bdf8"]
+    },
+    {
+      title: "Orchestra",
+      tagline: "Distributed workflow orchestration",
+      description: "Distributed workflow orchestration platform in C# / ASP.NET Core. Define multi-step workflows as DAGs; a coordinator schedules them and a pool of workers executes them with leases, heartbeats, retries with exponential backoff and graceful shutdown. PostgreSQL-backed, with a React + TypeScript dashboard planned.",
+      stack: ["C#", "TypeScript", "CSS", "HTML"],
+      category: "ASP.NET",
+      year: "2026",
+      links: { repo: "https://github.com/Quban301/Orchestra" },
+      accent: ["#581c87", "#2563eb"]
+    },
+    {
+      title: "Certification Practice",
+      tagline: "Certification mock exams",
+      description: "A self-hosted exam platform for running Microsoft SC-900 and AWS Certified Cloud Practitioner (CLF-C02) practice tests for a group of learners. It mirrors the real exam experience; timed papers, scaled scoring, unscored pretest items, webcam proctoring and gives the trainer a live results report.",
+      stack: ["Python", "JavaScript", "CSS", "HTML"],
+      category: "Web",
+      year: "2026",
+      links: { repo: "https://github.com/Quban301/Certification-Practice" },
+      accent: ["#be123c", "#f59e0b"]
+    },
+    {
+      title: "Wholesale Retail Store",
+      tagline: "Customer-based pricing storefront",
+      description: "An ASP.NET Core 8 API with a React (TypeScript, Tailwind) storefront. Prices change automatically with the customer type: retail customers pay the listed price, wholesale customers get a per-item discount and a volume discount that stack. Search forgives typos (\"mlk\" finds \"milk\").",
+      stack: ["C#", "TypeScript", "CSS", "JavaScript", "HTML"],
+      category: "ASP.NET",
+      year: "2025",
+      links: { repo: "https://github.com/Quban301/Wholesale-Retail-Store" },
+      accent: ["#115e59", "#2dd4bf"]
+    },
+    {
+      title: "Crypto Climber",
+      tagline: "Cryptography challenge game",
+      description: "A browser-based challenge that walks through classic ciphers, hashing and modern encryption. Attempts and timing are kept in memory only, so everything resets when the tab closes. There is no database, account or analytics.",
+      stack: ["JavaScript", "CSS", "HTML"],
+      category: "Cryptography",
+      year: "2026",
+      links: { repo: "https://github.com/Quban301/Crypto-Climber" },
+      accent: ["#111827", "#10b981"]
+    },
+    {
+      title: "Gatekeeper",
+      tagline: "Access control training game",
+      description: "A game that teaches Authentication, Authorization, Conditional Access and Accounting/Auditing. Students work a checkpoint, deciding who gets in, who needs extra proof (step-up) and who is turned away. Every shift is randomised, and letting the wrong person in produces an incident report explaining why.",
+      stack: ["JavaScript", "HTML"],
+      category: "Security",
+      year: "2026",
+      links: { repo: "https://github.com/Quban301/Gatekeeper" },
+      accent: ["#475569", "#a855f7"]
+    }
   ],
 
   experience: [
@@ -187,8 +249,8 @@ window.SITE = {
 
   // The guestbook. By default notes are saved in the visitor's own browser. For a shared,
   // moderated guestbook, set the Firebase Realtime Database URL below (see README for the
-  // full setup and the database rules). New notes arrive hidden (ok: false) and the author
-  // sees theirs as "awaiting approval". Approve, edit or deny them at /guestbook/ (the
+  // full setup and the database rules). Notes that pass js/profanity.js publish at once; others
+  // arrive hidden (ok: false) and the author sees theirs as "awaiting approval". Approve, edit or deny them at /guestbook/ (the
   // moderation page), which signs in with a Firebase email/password user. apiKey is the
   // project's public Web API key (Project settings > General); it is safe to publish.
   guestbook: { 
