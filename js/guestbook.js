@@ -33,9 +33,19 @@
     async list() { return store.get("gb.local", []).map((e) => ({ ...e, ok: true })); },
     async add(entry) { store.set("gb.local", [...store.get("gb.local", []), entry].slice(-100)); return { key: "local-" + entry.t, ok: true }; }
   };
+  // Some networks reset the connection to the database now and then, so a read gets a few tries before giving up.
+  const fetchRetry = async (url, tries = 3) => {
+    for (let i = 1; ; i++) {
+      try {
+        const r = await fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(6000) : undefined });
+        if (r.status < 500 || i === tries) return r;
+      } catch (err) { if (i === tries) throw err; }
+      await new Promise((res) => setTimeout(res, 500 * i * i)); // 0.5s, then 2s
+    }
+  };
   const remote = {
     async list() {
-      const r = await fetch(`${endpoint}/guestbook.json?orderBy="$key"&limitToLast=100`);
+      const r = await fetchRetry(`${endpoint}/guestbook.json?orderBy="$key"&limitToLast=100`);
       if (!r.ok) throw new Error("HTTP " + r.status + " from " + endpoint); // 401/403 = database rules, 404 = wrong URL
       const o = await r.json();
       return o ? Object.entries(o).filter(([, v]) => v && v.ok === true).map(([k, v]) => clean(v, k)).filter(Boolean) : [];
@@ -57,6 +67,7 @@
   const fmt = (t) => (t ? new Date(t).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "");
   const rot = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return ((Math.abs(h) % 50) - 25) / 10; }; // -2.5deg..2.5deg, stable per entry
 
+  let failed = false; // the last read did not get through
   function render() {
     const seen = new Set(approved.map((a) => a.k));
     const pending = endpoint ? mine.filter((m) => !seen.has(m.k)).map((m) => ({ ...m, pending: true })) : [];
@@ -65,7 +76,7 @@
         <span class="note-mood" aria-hidden="true">${MOODS[e.mood]}</span>
         <p class="note-msg">${esc(e.msg)}</p>
         <p class="note-by"><b>${esc(e.name)}</b> <time>${fmt(e.t)}</time>${e.pending ? ' <em>awaiting approval</em>' : ""}</p></li>`).join("")
-      : '<li class="note-empty">No signatures yet. Be the first to sign.</li>';
+      : `<li class="note-empty">${failed ? "The notes could not load just now. Reload to try again." : "No signatures yet. Be the first to sign."}</li>`;
     meta.textContent = endpoint
       ? `${approved.length} note${approved.length === 1 ? "" : "s"} pinned up · New notes coming soon`
       : `${approved.length} note${approved.length === 1 ? "" : "s"} · saved in this browser`;
@@ -113,17 +124,33 @@
     if (checked.some((c) => c.denied)) later("A note you left wasn't approved, so it has been removed.");
   }
 
+  // Load the notes, falling back to the ones saved from this browser's last good visit.
+  async function refresh() {
+    try {
+      approved = (await db.list()).map((x) => clean(x, x.k)).filter(Boolean);
+      if (endpoint) store.set("gb.cache", approved);
+      failed = false;
+      await prune(); // only after a good load, so being offline never wipes anyone's pending note
+      render();
+      return true;
+    } catch (err) {
+      console.warn("Guestbook could not load:", err.message || err);
+      failed = true;
+      approved = (endpoint ? store.get("gb.cache", []) : []).map((x) => clean(x, x && x.k)).filter(Boolean);
+      render();
+      return false;
+    }
+  }
+
   // Load straight away rather than when scrolled into view, and tell the preloader, so the notes are already
   // on the page when the visitor gets here.
-  const loading = (async () => {
-    let ok = false;
-    try { approved = (await db.list()).map((x) => clean(x, x.k)).filter(Boolean); ok = true; }
-    catch (err) { approved = []; console.warn("Guestbook could not load:", err.message || err); later("The guestbook is offline right now."); }
-    if (ok) await prune(); // only when the list loaded, so being offline never wipes anyone's pending note
-    render();
-    return ok;
-  })();
-  if (window.Preload) Preload.track("guestbook", loading.then((ok) => { if (!ok) throw new Error("offline"); }));
+  const loading = refresh().then((ok) => {
+    if (ok) return;
+    if (!approved.length) later("The guestbook is offline right now.");
+    // One more go when the visitor actually reaches the guestbook.
+    new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect(); refresh(); }).observe(host);
+  });
+  if (window.Preload) Preload.track("guestbook", loading);
   render();
 
   Site.cmds.push({ n: "Sign the guestbook", k: "fun", run: Site.go("#guestbook") });
