@@ -10,6 +10,9 @@
   let toastT;
   const say = (msg) => { toast.textContent = msg; toast.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("show"), 2200); };
 
+  /*  System experience calculator  */
+  document.querySelector('[data-count]').dataset.count = new Date().getFullYear() - 2019;
+
   /*  Theme: follows the system until you pick one; switching detonates from the button  */
   const root = document.documentElement;
   let netColor = null; // cached accent for the canvas, reset whenever the theme changes

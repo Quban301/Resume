@@ -166,7 +166,7 @@ window.SITE = {
   experience: [
     {
       date: "Feb 2026 - Present",
-      role: "Facilitator & Software Developer",
+      role: "Software Developer & Facilitator",
       company: "World Wide Industrial & Systems Engineers",
       place: "Johannesburg, Gauteng",
       points: [
@@ -176,7 +176,7 @@ window.SITE = {
         "Built the database and linking for certifications and verifying certicates from a business POV.",
         "Facilitated software development training for large learner cohorts with practical, workplace-focused exercises."
       ],
-      tags: ["Leadership", "AWS", "Azure", "APIs", "Training"]
+      tags: ["ASP.NET", "Security", "Optimization", "Mobile", "CI/CD", "SQL", "Leadership", "AWS", "Azure", "Training"]
     },
     {
       date: "Aug 2025 - Dec 2025",
@@ -189,7 +189,7 @@ window.SITE = {
         "Led an Android eLearning platform and supporting CMS; shipped API solutions for operational, financial and analytics workflows.",
         "Contributed to RAG/LLM pipelines and AI-enabled apps, and drove engineering best practices across projects."
       ],
-      tags: ["Laravel", "Java", "CI/CD", "RAG", "Architecture"]
+      tags: ["PHP", "Laravel", "Java", "CI/CD", "SQL", "RAG", "Architecture"]
     },
     {
       date: "Jan 2025 - Jul 2025",
@@ -213,7 +213,7 @@ window.SITE = {
         "Implemented firewalls, encryption and security best practice... vulnerabilities down 30%.",
         "Client training and support lifted application adoption by 25%; led a team of five developers to meet tight deadlines."
       ],
-      tags: ["PHP", "ASP.NET", "SQL", "Security"]
+      tags: ["PHP", "ASP.NET", "SQL", "Security", "Clients"]
     },
     {
       date: "Jun 2019 - Jan 2021",
@@ -224,7 +224,7 @@ window.SITE = {
         "Delivered custom web and mobile solutions end-to-end: requirements, build, deployment and maintenance.",
         "Worked directly with stakeholders to translate business needs into shipped products."
       ],
-      tags: ["Full-stack", "Mobile", "Clients"]
+      tags: ["Full-stack", "Mobile", "Clients", "ASP.NET", "Java", "Web", "SQL", "PHP"]
     }
   ],
 

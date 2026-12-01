@@ -115,7 +115,7 @@
       status.style.opacity = clamp((p - arrived) / 0.04);
       const done = p >= doneAt;
       if (done !== developed) { developed = done; stage.classList.toggle("is-developed", done); }
-      status.innerHTML = done ? "Deployed. Pick a project for a closer look" : `Compiling <span class="darkroom__percent">${Math.round(clamp((p - deal.start) / (doneAt - deal.start)) * 100)}%</span>`;
+      status.innerHTML = done ? "Deployed. Pick a project for a closer look" : `Compiling - Keep Scrolling <span class="darkroom__percent">${Math.round(clamp((p - deal.start) / (doneAt - deal.start)) * 100)}%</span>`;
     };
 
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: "200px" });
