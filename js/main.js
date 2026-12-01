@@ -11,7 +11,12 @@
   const say = (msg) => { toast.textContent = msg; toast.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("show"), 2200); };
 
   /*  System experience calculator  */
-  document.querySelector('[data-count]').dataset.count = new Date().getFullYear() - 2019;
+  const years = new Date().getFullYear() - 2019;
+  document.querySelectorAll("[data-years]").forEach((el) => { el.dataset.count = years; el.textContent = years + (el.dataset.suffix || ""); });
+  // The same number spelled out, for sentences (falls back to digits past thirty).
+  const ONES = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+  const word = years < 20 ? ONES[years] : years === 30 ? "Thirty" : years < 30 ? "Twenty" + (years % 10 ? "-" + ONES[years % 10].toLowerCase() : "") : String(years);
+  document.querySelectorAll("[data-years-word]").forEach((el) => { el.textContent = word; });
 
   /*  Theme: follows the system until you pick one; switching detonates from the button  */
   const root = document.documentElement;
