@@ -84,10 +84,10 @@
     out.push(`<text class="group-label" x="${f(bx)}" y="${f(by + 26)}" text-anchor="middle" style="--dl:${(d + 1.2 + gi * 0.12).toFixed(2)}s">${esc(g.name)}</text>`);
   });
 
-  const svg = `<svg class="tree-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tree of core competencies: ${esc(groups.map((g) => g.name + " — " + g.items.join(", ")).join(". "))}">${out.join("")}</svg>`;
+  const svg = `<svg class="tree-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tree of core competencies: ${esc(groups.map((g) => g.group + " — " + g.items.join(", ")).join(". "))}">${out.join("")}</svg>`;
 
   // Compact fallback: a vertical trunk with branches hanging off it.
-  const list = `<ul class="tree-list">${groups.map((g) => `<li><b>${esc(g.name)}</b><ul>${g.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></li>`).join("")}</ul>`;
+  const list = `<ul class="tree-list">${groups.map((g) => `<li><b>${esc(g.group)}</b><ul>${g.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></li>`).join("")}</ul>`;
 
   host.innerHTML = svg + list;
 
