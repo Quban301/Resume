@@ -1,0 +1,625 @@
+/* JEWEL THEME */
+:root {
+  --accent: #047857;
+  --accent-2: #0f9f6e;
+  --accent-3: #0d9488;
+  --gold: #8a6a10;
+  --blush: #cf5f80;
+  --metal: linear-gradient(115deg, #043d2e 0%, #047857 18%, #2fbf8a 30%, #056647 42%, #064e3b 58%, #1ea876 74%, #047857 88%, #043d2e 100%);
+  /* lit from above: highlight, body, shadow line, then bounced light, which is what makes it read as solid metal */
+  --gold-metal: linear-gradient(180deg, #fff7cf 0%, #f7da7c 20%, #d3a533 44%, #8c640e 58%, #b98a1e 72%, #f3d57a 90%, #a8791a 100%);
+  --gold-ring: linear-gradient(135deg, #fff3bd, #c99a2e 22%, #7d590c 40%, #f7dd85 56%, #a77b1b 74%, #ffefb0 88%, #8c640e);
+}
+:root[data-theme="dark"] {
+  --accent: #34d399;
+  --accent-2: #6ee7b7;
+  --accent-3: #2dd4bf;
+  --gold: #f2cf6b;
+  --blush: #f6bac8;
+  --metal: linear-gradient(115deg, #0b7a58 0%, #34d399 18%, #e6fff4 30%, #34d399 42%, #0e9a6e 58%, #b8f7da 74%, #10b981 88%, #0b7a58 100%);
+}
+:root.crt[data-theme] {
+  --gold: #e4ff7a;
+  --blush: #8dffa6;
+  --metal: linear-gradient(115deg, #5cff8a, #d6ffd9, #5cff8a);
+}
+::selection {
+  background: color-mix(in srgb, var(--blush) 55%, transparent);
+}
+
+/*  brand, hero */
+.logo-mark {
+  border: 2px solid transparent;
+  background:
+    var(--metal) padding-box,
+    var(--gold-ring) border-box;
+  background-size: 220% 100%, 100% 100%;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,.55);
+  box-shadow: 0 3px 6px -1px rgba(0,0,0,.45);
+}
+.logo-text span {
+  color: var(--gold);
+}
+.glitch {
+  background-image: var(--metal);
+  background-size: 220% 100%;
+  filter: drop-shadow(0 2px 0 color-mix(in srgb, var(--gold) 55%, transparent));
+}
+.hero-hi,
+.typed,
+.caret {
+  color: var(--gold);
+}
+.btn-primary {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(115deg, #064e3b 0%, #0b8a60 30%, #4fe0ac 46%, #0b8a60 62%, #064e3b 100%) padding-box,
+    var(--gold-ring) border-box;
+  background-size: 220% 100%, 100% 100%;
+  background-position: 0 0, 0 0;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 3px 5px -1px rgba(0,0,0,.4), 0 12px 30px -12px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+.btn-primary:hover {
+  background-position: 100% 0, 0 0;
+  transition: background-position .6s ease, transform .25s;
+}
+.btn-ghost:hover {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--blush) 14%, var(--surface));
+}
+.hero-stats li {
+  border-left-color: var(--accent);
+}
+.hero-stats b {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--accent);
+}
+
+/* headings: a raised gold number and a solid gold rod */
+.section-head .idx {
+  font-weight: 700;
+  font-size: 1.15rem;
+  background: var(--gold-metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 #5f4307) drop-shadow(0 2px 2px rgba(0,0,0,.3));
+}
+.section-head i {
+  height: 6px;
+  border-radius: 6px;
+  background:
+    linear-gradient(100deg, transparent 42%, rgba(255,255,255,.85) 50%, transparent 58%) -60% 0 / 220% 100% no-repeat,
+    var(--gold-metal);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(70,45,0,.55), 0 3px 4px -1px rgba(0,0,0,.4);
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text);
+}
+
+/* crystal fill for the selected tab on the guestbook admin page */
+:root {
+  --crystal:
+    linear-gradient(115deg, transparent 0 20%, rgba(255,255,255,.95) 20% 27%, transparent 27% 100%),
+    linear-gradient(65deg, rgba(150,208,240,.75) 0 26%, rgba(255,255,255,.9) 26% 44%, rgba(246,196,210,.7) 44% 62%, rgba(196,232,250,.8) 62% 80%, rgba(255,255,255,.95) 80% 100%);
+  --crystal-edge: rgba(50,110,145,.45);
+}
+:root[data-theme="dark"] {
+  --crystal:
+    linear-gradient(115deg, transparent 0 20%, rgba(255,255,255,.4) 20% 27%, transparent 27% 100%),
+    linear-gradient(65deg, rgba(140,205,245,.34) 0 26%, rgba(255,255,255,.2) 26% 44%, rgba(246,186,200,.28) 44% 62%, rgba(150,220,250,.18) 62% 80%, rgba(255,255,255,.3) 80% 100%);
+  --crystal-edge: rgba(215,240,255,.75);
+}
+/* the current section sits on a see-through, pill-shaped emerald (drawn facet by facet) with a passing glint */
+.nav-links a {
+  position: relative;
+  isolation: isolate;
+}
+.nav-links a.active {
+  color: var(--text);
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2088%2034%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22t%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23a7f3d0%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%2310b981%22%20stop-opacity%3D%22.28%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23047857%22%20stop-opacity%3D%22.42%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2334d399%22%20stop-opacity%3D%22.4%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpolygon%20points%3D%2217%2C-1.4%2071%2C-1.4%2071%2C4%2017%2C4%22%20fill%3D%22%23d1fae5%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpolygon%20points%3D%2271%2C-1.4%2084.01%2C3.99%2080.19%2C7.81%2071%2C4%22%20fill%3D%22%236ee7b7%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpolygon%20points%3D%2284.01%2C3.99%2089.4%2C17%2084%2C17%2080.19%2C7.81%22%20fill%3D%22%2334d399%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpolygon%20points%3D%2289.4%2C17%2084.01%2C30.01%2080.19%2C26.19%2084%2C17%22%20fill%3D%22%23047857%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpolygon%20points%3D%2284.01%2C30.01%2071%2C35.4%2071%2C30%2080.19%2C26.19%22%20fill%3D%22%23064e3b%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpolygon%20points%3D%2271%2C35.4%2017%2C35.4%2017%2C30%2071%2C30%22%20fill%3D%22%236ee7b7%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpolygon%20points%3D%2217%2C35.4%203.99%2C30.01%207.81%2C26.19%2017%2C30%22%20fill%3D%22%23059669%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpolygon%20points%3D%223.99%2C30.01%20-1.4%2C17%204%2C17%207.81%2C26.19%22%20fill%3D%22%23065f46%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpolygon%20points%3D%22-1.4%2C17%203.99%2C3.99%207.81%2C7.81%204%2C17%22%20fill%3D%22%2310b981%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpolygon%20points%3D%223.99%2C3.99%2017%2C-1.4%2017%2C4%207.81%2C7.81%22%20fill%3D%22%23a7f3d0%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpolygon%20points%3D%2217%2C4%2071%2C4%2071%2C7.5%2017%2C7.5%22%20fill%3D%22%236ee7b7%22%20fill-opacity%3D%22.46%22%2F%3E%3Cpolygon%20points%3D%2271%2C4%2080.19%2C7.81%2077.72%2C10.28%2071%2C7.5%22%20fill%3D%22%23a7f3d0%22%20fill-opacity%3D%22.46%22%2F%3E%3Cpolygon%20points%3D%2280.19%2C7.81%2084%2C17%2080.5%2C17%2077.72%2C10.28%22%20fill%3D%22%2310b981%22%20fill-opacity%3D%22.46%22%2F%3E%3Cpolygon%20points%3D%2284%2C17%2080.19%2C26.19%2077.72%2C23.72%2080.5%2C17%22%20fill%3D%22%23059669%22%20fill-opacity%3D%22.46%22%2F%3E%3Cpolygon%20points%3D%2280.19%2C26.19%2071%2C30%2071%2C26.5%2077.72%2C23.72%22%20fill%3D%22%2334d399%22%20fill-opacity%3D%22.46%22%2F%3E%3Cpolygon%20points%3D%2271%2C30%2017%2C30%2017%2C26.5%2071%2C26.5%22%20fill%3D%22%23d1fae5%22%20fill-opacity%3D%22.46%22%2F%3E%3Cpolygon%20points%3D%2217%2C30%207.81%2C26.19%2010.28%2C23.72%2017%2C26.5%22%20fill%3D%22%23059669%22%20fill-opacity%3D%22.46%22%2F%3E%3Cpolygon%20points%3D%227.81%2C26.19%204%2C17%207.5%2C17%2010.28%2C23.72%22%20fill%3D%22%236ee7b7%22%20fill-opacity%3D%22.46%22%2F%3E%3Cpolygon%20points%3D%224%2C17%207.81%2C7.81%2010.28%2C10.28%207.5%2C17%22%20fill%3D%22%2334d399%22%20fill-opacity%3D%22.46%22%2F%3E%3Cpolygon%20points%3D%227.81%2C7.81%2017%2C4%2017%2C7.5%2010.28%2C10.28%22%20fill%3D%22%2310b981%22%20fill-opacity%3D%22.46%22%2F%3E%3Cpolygon%20points%3D%2217%2C7.5%2071%2C7.5%2077.72%2C10.28%2080.5%2C17%2077.72%2C23.72%2071%2C26.5%2017%2C26.5%2010.28%2C23.72%207.5%2C17%2010.28%2C10.28%22%20fill%3D%22url(%23t)%22%2F%3E%3Cpolygon%20points%3D%2217%2C7.5%2034%2C7.5%2022%2C26.5%2013%2C26.5%208%2C19%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.22%22%2F%3E%3Cpolygon%20points%3D%2242%2C7.5%2049%2C7.5%2037%2C26.5%2030%2C26.5%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.15%22%2F%3E%3Cpolygon%20points%3D%2260%2C26.5%2074%2C10%2080%2C15%2078%2C23%2072%2C26.5%22%20fill%3D%22%23022c22%22%20opacity%3D%22.22%22%2F%3E%3Cpolygon%20points%3D%2254%2C7.5%2065%2C7.5%2058%2C14%22%20fill%3D%22%23ecfccb%22%20opacity%3D%22.35%22%2F%3E%3Cpolygon%20points%3D%2262%2C26.5%2068%2C20%2072%2C26.5%22%20fill%3D%22%2399f6e4%22%20opacity%3D%22.4%22%2F%3E%3Cpolygon%20points%3D%2217%2C7.5%2071%2C7.5%2077.72%2C10.28%2080.5%2C17%2077.72%2C23.72%2071%2C26.5%2017%2C26.5%2010.28%2C23.72%207.5%2C17%2010.28%2C10.28%22%20fill%3D%22none%22%20stroke%3D%22%23d1fae5%22%20stroke-width%3D%22.7%22%20stroke-opacity%3D%22.75%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Cline%20x1%3D%2217%22%20y1%3D%22-1.4%22%20x2%3D%2217%22%20y2%3D%227.5%22%20stroke%3D%22%23d1fae5%22%20stroke-width%3D%22.6%22%20opacity%3D%22.6%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Cline%20x1%3D%2271%22%20y1%3D%22-1.4%22%20x2%3D%2271%22%20y2%3D%227.5%22%20stroke%3D%22%23d1fae5%22%20stroke-width%3D%22.6%22%20opacity%3D%22.6%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Cline%20x1%3D%2284.01%22%20y1%3D%223.99%22%20x2%3D%2277.72%22%20y2%3D%2210.28%22%20stroke%3D%22%23d1fae5%22%20stroke-width%3D%22.6%22%20opacity%3D%22.6%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Cline%20x1%3D%2289.4%22%20y1%3D%2217%22%20x2%3D%2280.5%22%20y2%3D%2217%22%20stroke%3D%22%23d1fae5%22%20stroke-width%3D%22.6%22%20opacity%3D%22.6%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Cline%20x1%3D%2284.01%22%20y1%3D%2230.01%22%20x2%3D%2277.72%22%20y2%3D%2223.72%22%20stroke%3D%22%23d1fae5%22%20stroke-width%3D%22.6%22%20opacity%3D%22.6%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Cline%20x1%3D%2271%22%20y1%3D%2235.4%22%20x2%3D%2271%22%20y2%3D%2226.5%22%20stroke%3D%22%23d1fae5%22%20stroke-width%3D%22.6%22%20opacity%3D%22.6%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Cline%20x1%3D%2217%22%20y1%3D%2235.4%22%20x2%3D%2217%22%20y2%3D%2226.5%22%20stroke%3D%22%23d1fae5%22%20stroke-width%3D%22.6%22%20opacity%3D%22.6%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Cline%20x1%3D%223.99%22%20y1%3D%2230.01%22%20x2%3D%2210.28%22%20y2%3D%2223.72%22%20stroke%3D%22%23d1fae5%22%20stroke-width%3D%22.6%22%20opacity%3D%22.6%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Cline%20x1%3D%22-1.4%22%20y1%3D%2217%22%20x2%3D%227.5%22%20y2%3D%2217%22%20stroke%3D%22%23d1fae5%22%20stroke-width%3D%22.6%22%20opacity%3D%22.6%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Cline%20x1%3D%223.99%22%20y1%3D%223.99%22%20x2%3D%2210.28%22%20y2%3D%2210.28%22%20stroke%3D%22%23d1fae5%22%20stroke-width%3D%22.6%22%20opacity%3D%22.6%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+  box-shadow: inset 0 0 0 1px #34d399; /* the girdle: a true pill outline at any width */
+  text-shadow: 0 1px 3px var(--bg), 0 0 6px var(--bg); /* keeps the word readable through the stone */
+  filter: drop-shadow(0 3px 4px rgba(0,35,20,.35)) drop-shadow(0 0 7px rgba(52,211,153,.45));
+}
+.nav-links a.active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.65) 49%, rgba(167,243,208,.45) 54%, transparent 62%) -90% 0 / 240% 100% no-repeat;
+}
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 8px;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  background: #fff;
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-links a.active::before {
+    animation: gemGlint 3.8s ease-in-out infinite;
+  }
+  .nav-links a.active::after {
+    animation: gemSpark 3.8s ease-in-out infinite;
+  }
+}
+@keyframes gemGlint {
+  0%,
+  45% {
+    background-position: -90% 0;
+  }
+  85%,
+  100% {
+    background-position: 190% 0;
+  }
+}
+@keyframes gemSpark {
+  0%,
+  55%,
+  100% {
+    transform: scale(.2) rotate(0);
+    opacity: 0;
+  }
+  75% {
+    transform: scale(1.25) rotate(60deg);
+    opacity: 1;
+  }
+}
+.ga-tabs button[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--crystal);
+  border-color: var(--crystal-edge);
+}
+
+/* achievements: a diamond on blush */
+.gem {
+  flex: none;
+}
+.trophy-btn .gem {
+  filter: drop-shadow(0 0 5px rgba(170,225,255,.85));
+}
+:root:not(.crt) .trophy-btn {
+  background:
+    linear-gradient(135deg, #fde3ea, #f6bac8) padding-box,
+    var(--gold-ring) border-box;
+  color: #3d1322;
+}
+:root:not(.crt) .achv-panel {
+  --text: #3d1322;
+  --muted: #7c4656;
+  --border: rgba(125,35,70,.2);
+  --surface: rgba(255,255,255,.5);
+  --surface-2: rgba(255,255,255,.65);
+  background: linear-gradient(160deg, #fde6ec, #f6c0ce);
+  color: var(--text);
+  border: 3px solid transparent;
+  background:
+    linear-gradient(160deg, #fde6ec, #f6c0ce) padding-box,
+    var(--gold-ring) border-box;
+}
+:root:not(.crt) .achv-panel li.on {
+  background: rgba(255,255,255,.65);
+  border-color: rgba(150,100,10,.45);
+}
+:root:not(.crt) .achv-head span,
+:root:not(.crt) .achv-panel li.on em {
+  color: #7a5708;
+}
+.achv-panel li.on .achv-medal,
+.xb__medal {
+  background: radial-gradient(circle at 35% 28%, #ffffff, #f9cfda 55%, #dd8ea4);
+}
+:root:not(.crt) .xb__pill {
+  background:
+    linear-gradient(180deg, #fde6ec, #f3b4c4) padding-box,
+    var(--gold-ring) border-box;
+  border: 2px solid transparent;
+  color: #3d1322;
+}
+:root:not(.crt) .xb__text small,
+:root:not(.crt) .xb__text em {
+  color: #7a2a43;
+}
+.xb__medal .gem {
+  width: 32px;
+  height: 32px;
+}
+
+/* experience: the original timeline, with gold dates and bullets */
+.job-date,
+.job li::before {
+  color: var(--gold);
+}
+
+/* contact, guestbook */
+.contact-card {
+  background:
+    radial-gradient(60% 80% at 50% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+    var(--surface);
+}
+.note:nth-child(even)::before {
+  background: color-mix(in srgb, var(--blush) 55%, transparent);
+}
+.note:nth-child(3n)::before {
+  background: color-mix(in srgb, var(--gold) 55%, transparent);
+}
+
+/* terminal and profile card: gold trim, and a light face in the light theme */
+.terminal:not(.arcade),
+.profile {
+  border: 3px solid transparent;
+  background:
+    linear-gradient(#0b1a12, #0b1a12) padding-box,
+    var(--gold-ring) border-box;
+}
+:root[data-theme="light"]:not(.crt) .terminal:not(.arcade),
+:root[data-theme="light"]:not(.crt) .profile {
+  background:
+    linear-gradient(160deg, #fffdfb, #fbf0f2) padding-box,
+    var(--gold-ring) border-box;
+  color: var(--text);
+}
+:root[data-theme="light"]:not(.crt) .terminal:not(.arcade) .term-bar,
+:root[data-theme="light"]:not(.crt) .profile-bar {
+  background: color-mix(in srgb, var(--blush) 14%, transparent);
+  color: var(--muted);
+}
+:root[data-theme="light"]:not(.crt) .terminal:not(.arcade) .term-body,
+:root[data-theme="light"]:not(.crt) .terminal:not(.arcade) .term-line input {
+  color: var(--text);
+}
+:root[data-theme="light"]:not(.crt) .terminal:not(.arcade) .p,
+:root[data-theme="light"]:not(.crt) .profile .k {
+  color: #046c4e;
+}
+:root[data-theme="light"]:not(.crt) .terminal:not(.arcade) .o {
+  color: #4f6256;
+}
+:root[data-theme="light"]:not(.crt) .terminal:not(.arcade) .term-line input {
+  caret-color: var(--gold);
+}
+:root[data-theme="light"]:not(.crt) .terminal:not(.arcade) .term-line input::placeholder {
+  color: #8d9a90;
+}
+:root[data-theme="light"]:not(.crt) .profile .s {
+  color: #a3485f;
+}
+:root[data-theme="light"]:not(.crt) .profile .n {
+  color: #8a6412;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .section-head i {
+    animation: goldGlint 5s ease-in-out infinite;
+  }
+}
+@keyframes goldGlint {
+  0%,
+  55% {
+    background-position: -60% 0, 0 0;
+  }
+  100% {
+    background-position: 160% 0, 0 0;
+  }
+}
+
+/* ARCADE: a running game pops out of the page */
+html.arcade-open {
+  overflow: hidden;
+}
+.arcade-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 399;
+  background: #0e040c;
+}
+/* the page is fully covered, so don't spend frames painting it (blurred or animated) behind a game */
+html.arcade-open :is(#network, .cursor-glow, .noise, .nav, main, .footer) {
+  visibility: hidden;
+}
+.arcade-hud {
+  display: none;
+}
+.terminal.arcade {
+  --gold: #f2cf6b;
+  position: fixed;
+  z-index: 400;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap; /* a wrapping column would size its children to their longest line, wider than a phone */
+  width: min(1180px, 96vw);
+  height: min(820px, 94vh);
+  margin: 0;
+  border: 5px solid transparent;
+  border-radius: 22px;
+  background:
+    linear-gradient(#06130d, #06130d) padding-box,
+    var(--gold-ring) border-box;
+  box-shadow: 0 40px 120px -20px rgba(0,0,0,.85), 0 0 70px -10px rgba(52,211,153,.5), 0 0 120px -30px rgba(255,92,127,.45);
+}
+.terminal.arcade .term-bar {
+  color: #ab9da5;
+}
+/* fixed height: games measure the screen before the bar has any text, so it must not grow afterwards */
+.terminal.arcade .arcade-hud {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px 22px;
+  height: 66px;
+  padding: 0 18px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.09), transparent 30%, rgba(169,45,86,.28) 70%, rgba(242,207,107,.16)),
+    #13090f;
+  border-top: 1px solid rgba(242,207,107,.35);
+  border-bottom: 1px solid rgba(242,207,107,.35);
+  font-family: "VT323", var(--font-mono);
+  color: #f3edef;
+}
+.ah-title {
+  font: 400 1.9rem/1 "VT323", monospace;
+  letter-spacing: .1em;
+  color: #f2cf6b;
+  text-shadow: 0 2px 0 #7a1f3d;
+}
+.ah-hearts {
+  display: flex;
+  gap: 6px;
+}
+.px-heart {
+  width: 26px;
+  height: 26px;
+  color: #ff4d73;
+  filter: drop-shadow(0 0 6px rgba(255,77,115,.65));
+}
+.px-heart.lost {
+  color: #4b2531;
+  filter: none;
+}
+.ah-stats {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.ah-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(246,186,200,.25);
+  background: rgba(0,0,0,.35);
+  line-height: 1;
+}
+.ah-stat small {
+  font: 400 .95rem "VT323", monospace;
+  color: #f6bac8;
+  letter-spacing: .08em;
+}
+.ah-stat b {
+  font: 400 1.6rem "VT323", monospace;
+  color: #fff;
+}
+.ah-sound {
+  margin-left: auto;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(242,207,107,.5);
+  background: rgba(0,0,0,.3);
+  color: #f7e6ae;
+  font: 400 1.1rem "VT323", monospace;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ah-exit {
+  margin-left: 0;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,92,127,.6);
+  background: rgba(169,45,86,.3);
+  color: #ffd9e1;
+  font: 400 1.2rem "VT323", monospace;
+  cursor: pointer;
+}
+.ah-exit:hover {
+  background: rgba(255,92,127,.45);
+}
+.terminal.arcade.playing .term-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+.toast {
+  z-index: 450;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-mark,
+  .glitch {
+    animation: shimmer 7s linear infinite;
+  }
+  .terminal.arcade {
+    animation: arcadePop .38s cubic-bezier(.2, .9, .3, 1.15);
+  }
+  .px-heart:not(.lost) {
+    animation: heartBeat 1.6s ease-in-out infinite;
+  }
+}
+@keyframes arcadePop {
+  from {
+    opacity: 0;
+    scale: .82;
+  }
+}
+@keyframes heartBeat {
+  15% {
+    scale: 1.18;
+  }
+  30% {
+    scale: 1;
+  }
+}
+@media (max-width: 700px), (max-height: 520px) {
+  .terminal.arcade {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    border-width: 2px;
+    border-radius: 0;
+  }
+  .terminal.arcade .term-bar {
+    display: none;
+  }
+  .terminal.arcade .arcade-hud {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 8px 10px;
+    height: 92px;
+    padding: 0 10px;
+  }
+  .ah-stats {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .ah-title {
+    font-size: 1.4rem;
+  }
+  .px-heart {
+    width: 18px;
+    height: 18px;
+  }
+  .ah-stat {
+    padding: 3px 8px;
+    gap: 5px;
+  }
+  .ah-stat b {
+    font-size: 1.2rem;
+  }
+  .ah-stat small {
+    font-size: .8rem;
+  }
+}
+
+/* ============ ARCADE MENU: every game in one pop-up ============ */
+html.am-open {
+  overflow: hidden;
+}
+.am {
+  position: fixed;
+  inset: 0;
+  z-index: 390;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(14,4,12,.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.am[hidden] {
+  display: none;
+}
+.am-box {
+  width: min(680px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 18px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  background:
+    linear-gradient(160deg, #0c2318, #06130b) padding-box,
+    var(--gold-ring) border-box;
+  color: #e4efe6;
+  box-shadow: 0 30px 70px rgba(0,0,0,.55);
+}
+.am-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font: 700 1.2rem var(--font-mono);
+  letter-spacing: .18em;
+  color: #f2cf6b;
+}
+.am-close {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(232,201,122,.35);
+  border-radius: 50%;
+  background: transparent;
+  color: #e4efe6;
+}
+.am-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.am-game {
+  flex: 0 1 196px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 12px;
+  border: 1px solid rgba(110,231,183,.25);
+  border-radius: 14px;
+  background: rgba(52,211,153,.07);
+  color: inherit;
+  text-align: center;
+  transition: transform .15s, border-color .15s, background .15s;
+}
+.am-game:hover,
+.am-game:focus-visible {
+  transform: translateY(-3px);
+  border-color: #e8c97a;
+  background: rgba(52,211,153,.16);
+}
+.am-icon {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  font-size: 2rem;
+}
+.am-icon canvas {
+  width: 38px;
+  height: 38px;
+}
+.am-game b {
+  font: 700 .92rem var(--font-mono);
+}
+.am-game small {
+  font-size: .78rem;
+  line-height: 1.35;
+  color: #9db5a5;
+}
+.am-foot {
+  margin: 14px 0 0;
+  font: .72rem var(--font-mono);
+  color: #8fa595;
+  text-align: center;
+}
+@media (max-width: 480px) {
+  .am-game {
+    flex-basis: calc(50% - 5px);
+    padding: 12px 8px;
+  }
+}

@@ -108,12 +108,10 @@
     step();
   }
 
-  /* Nav: scroll state, progress, active link, mobile */
-  const nav = $("#nav"), bar = $("#progress"), links = $$("#navLinks a");
+  /* Nav: scroll state, active link, mobile */
+  const nav = $("#nav"), links = $$("#navLinks a");
   const sections = links.map((a) => $(a.getAttribute("href")));
   const onScroll = () => {
-    const h = document.documentElement;
-    bar.style.transform = `scaleX(${scrollY / (h.scrollHeight - innerHeight || 1)})`;
     nav.classList.toggle("scrolled", scrollY > 20);
     const y = scrollY + innerHeight * .35;
     let cur = null; sections.forEach((s) => { if (s && s.offsetTop <= y) cur = s.id; });
@@ -178,6 +176,8 @@
   document.addEventListener("visibilitychange", () => { hidden = document.hidden; if (!hidden && !running) draw(); });
   function draw() {
     if (hidden) { running = false; return; }
+    // a popped-out game covers the page, so leave the frame time to the game
+    if (document.documentElement.classList.contains("arcade-open")) { requestAnimationFrame(draw); return; }
     ctx.clearRect(0, 0, W, H);
     const col = accent();
     ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = 1;
@@ -204,7 +204,7 @@
 
   /*  Contact: copy email */
   const copyEmail = () => (navigator.clipboard ? navigator.clipboard.writeText(S.email) : Promise.reject()).then(() => say("Email copied ✓"), () => say(S.email));
-  $("#copyEmail").addEventListener("click", copyEmail);
+  $("#copyEmail")?.addEventListener("click", copyEmail);
 
   /* Command palette */
   const pal = $("#palette"), inp = $("#paletteInput"), list = $("#paletteList");
@@ -214,7 +214,7 @@
     ...S.projects.map((p) => ({ n: p.title, k: "project", run: go("#projects") })),
     { n: "Toggle light / dark theme", k: "action", run: () => toggleTheme() },
     { n: "Copy email address", k: "action", run: copyEmail },
-    { n: "Download résumé", k: "action", run: () => { const a = document.createElement("a"); a.href = "assets/Qhawe-Moyo-CV.pdf"; a.download = ""; a.click(); } },
+    { n: "Download résumé", k: "action", run: () => { const a = document.createElement("a"); a.href = "assets/Q Moyo CV.pdf"; a.download = ""; a.click(); } },
     { n: "Open GitHub", k: "link", run: () => open("https://github.com/" + S.githubUser, "_blank", "noopener") },
     { n: "Open LinkedIn", k: "link", run: () => open("https://www.linkedin.com/in/qhawe", "_blank", "noopener") }
   ];

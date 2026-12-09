@@ -28,7 +28,7 @@
   /* secrets / achievements */
   const defs = {
     snake: ["Hungry for skills", "Ate 5 skills in terminal Snake"],
-    sudoku: ["Number cruncher", "Solved a Sudoku in the terminal"],
+    dash: ["Leap of Faith", "Cleared five obstacles in one run of Dash"],
     typist: ["Touch typist", "Shot down 20 words in Typefall"],
     patch: ["Patch Tuesday", "Patched 10 infected nodes in Network Defender"],
     retro: ["Old school", "Entered the Konami code"],
@@ -40,17 +40,18 @@
   const got = new Set(store.get("achv", []));
   const badge = $("#secrets"), count = $("#secretsCount"), esc = Site.esc, G = 100;
   const total = () => Object.keys(defs).length;
-  const TROPHY = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 01-4 4h-.3A5 5 0 0113 14.9V17h3v2H8v-2h3v-2.1A5 5 0 018.3 12H8a4 4 0 01-4-4V5h3V3zM6 7v1a2 2 0 001 1.7V7H6zm12 0h-1v2.7A2 2 0 0018 8V7z"/></svg>';
+  const TROPHY = '<svg class="gem" viewBox="0 0 24 24" width="24" height="24" stroke="#2c668f" stroke-width=".55" stroke-linejoin="round" aria-hidden="true"><polygon points="2,9 6,3.5 8,9" fill="#cdeaff"/><polygon points="6,3.5 12,3.5 8,9" fill="#ffffff"/><polygon points="8,9 12,3.5 16,9" fill="#bfe3fb"/><polygon points="12,3.5 18,3.5 16,9" fill="#f4fbff"/><polygon points="18,3.5 22,9 16,9" fill="#9fd0f3"/><polygon points="2,9 8,9 12,21.5" fill="#a9d8f7"/><polygon points="8,9 16,9 12,21.5" fill="#eef9ff"/><polygon points="16,9 22,9 12,21.5" fill="#74b6e6"/></svg>'; // the achievement icon: a cut diamond
   const renderBadge = () => { if (count) count.textContent = `${got.size}/${total()}`; badge?.classList.toggle("complete", got.size === total()); };
 
   /* Unlock sound: synthesised */
-  let ac = null, muted = store.get("mute", false);
+  let ac = null;
+  const muted = () => !!store.get("mute", false); // shared with the game sounds and the arcade bar
   const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); return ac; } catch { return null; } };
   const chime = () => {
-    if (muted) return;
+    if (muted()) return;
     const c = audio(); if (!c) return;
     const t0 = c.currentTime + 0.03, master = c.createGain(), echo = c.createDelay(), fb = c.createGain(), lp = c.createBiquadFilter();
-    master.gain.value = 0.32; echo.delayTime.value = 0.21; fb.gain.value = 0.38; lp.type = "lowpass"; lp.frequency.value = 3800;
+    master.gain.value = 0.16; echo.delayTime.value = 0.21; fb.gain.value = 0.38; lp.type = "lowpass"; lp.frequency.value = 3800;
     master.connect(c.destination); master.connect(echo); echo.connect(lp); lp.connect(fb); fb.connect(echo); lp.connect(c.destination);
     const tone = (f, at, dur, vol, type = "sine") => {
       const o = c.createOscillator(), gn = c.createGain();
@@ -86,7 +87,7 @@
   document.body.appendChild(panel);
   let armed = false, armTimer = 0; // Reset progress needs a second click within 4 seconds
   const renderPanel = () => {
-    panel.innerHTML = `<div class="achv-head"><b>Achievements</b><span>${got.size * G}G / ${total() * G}G</span><button type="button" class="achv-mute" aria-pressed="${muted}">${muted ? "Sound off" : "Sound on"}</button></div><ul>${Object.entries(defs).map(([id, [n, d]]) => {
+    panel.innerHTML = `<div class="achv-head"><b>Achievements</b><span>${got.size * G}G / ${total() * G}G</span><button type="button" class="achv-mute" aria-pressed="${muted()}">${muted() ? "Sound off" : "Sound on"}</button></div><ul>${Object.entries(defs).map(([id, [n, d]]) => {
       const on = got.has(id);
       return `<li class="${on ? "on" : ""}"><span class="achv-medal">${on ? TROPHY : "?"}</span><span class="achv-txt"><b>${on ? esc(n) : "Secret achievement"}</b><small>${on ? esc(d) : "Keep exploring: the terminal, the games, an old cheat code..."}</small></span><em>${G}G</em></li>`;
     }).join("")}</ul><div class="achv-foot"><button type="button" class="achv-reset${armed ? " armed" : ""}"${got.size ? "" : " disabled"}>${armed ? "Click again to confirm" : "Reset progress"}</button></div>`;
@@ -108,7 +109,7 @@
       renderBadge(); renderPanel(); say("Achievements reset. Time to hunt again.");
       return;
     }
-    if (e.target.closest(".achv-mute")) { muted = !muted; store.set("mute", muted); renderPanel(); if (!muted) chime(); }
+    if (e.target.closest(".achv-mute")) { store.set("mute", !muted()); renderPanel(); if (!muted()) chime(); }
   });
   document.addEventListener("click", () => { if (!panel.hidden) setOpen(false); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) setOpen(false); });

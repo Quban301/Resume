@@ -41,14 +41,14 @@
     const now = performance.now(), range = e.pointerType === "touch" ? 46 : HIT;
     const p = nearest(infected(), e.clientX, e.clientY, range);
     if (!p) { st.combo = 0; return; }
-    p.inf = 0;
+    p.inf = 0; Site.sfx?.play("patch");
     st.combo = now - st.lastPatch < 1400 ? st.combo + 1 : 1; st.lastPatch = now;
     st.patched++; st.score += Math.round(10 * (1 + Math.min(st.combo - 1, 5) * 0.5));
     st.rings.push({ x: p.x, y: p.y, t: now });
   }
 
   function end() {
-    st.over = true;
+    st.over = true; Site.sfx?.play("over");
     if (st.score > best) { best = st.score; store.set("defender", best); }
     if (st.patched >= 10) Site.achv.unlock("patch");
     const secs = Math.round((performance.now() - st.t0) / 1000);

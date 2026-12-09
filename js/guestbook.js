@@ -7,7 +7,7 @@
   if (!host) return;
 
   const endpoint = ((S.guestbook && S.guestbook.endpoint) || "").replace(/\/$/, "");
-  const MOODS = ["😍", "🤏", "💚","🤍", "🤩", "🔥", "🫶"];
+  const MOODS = ["😍", "🤏", "👌","🤍", "🤩", "🔥", "🫶","🫡","❤️","⭐","🌈","😎"];
   const MAX_NAME = 24, MAX_MSG = 240, COOLDOWN = 60000;
   const form = host.querySelector("#gbForm"), list = host.querySelector("#gbList"), meta = host.querySelector("#gbMeta");
   const name = form.elements.name, msg = form.elements.msg, count = host.querySelector("#gbCount"), moods = host.querySelector("#gbMoods");
@@ -21,12 +21,15 @@
   msg.addEventListener("input", () => { count.textContent = `${msg.value.length}/${MAX_MSG}`; });
 
   // Everything read back from storage is untrusted: rebuild each entry from clamped strings/numbers.
+  // A hand-picked emoji (set on the moderation page) is only honoured if it really is emoji and nothing else.
+  const onlyEmoji = (v) => typeof v === "string" && v.length > 0 && v.length <= 16 && !/[\x20-\x7e]/.test(v) &&
+    /^[\p{Extended_Pictographic}\p{Emoji_Component}\u200d\ufe0f]+$/u.test(v) && /[\p{Extended_Pictographic}\p{Regional_Indicator}]/u.test(v) ? v : "";
   const clean = (e, key) => {
     if (!e || typeof e !== "object") return null;
     const strip = (v, n) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, n);
     const n = strip(e.name, MAX_NAME), m = strip(e.msg, MAX_MSG), md = Math.floor(+e.mood);
     if (!n || !m) return null;
-    return { k: key || "", name: n, msg: m, mood: md >= 0 && md < MOODS.length ? md : 0, t: Number.isFinite(+e.t) ? +e.t : 0 };
+    return { k: key || "", name: n, msg: m, mood: md >= 0 && md < MOODS.length ? md : 0, emoji: onlyEmoji(e.emoji), t: Number.isFinite(+e.t) ? +e.t : 0 };
   };
 
   const local = {
@@ -73,7 +76,7 @@
     const pending = endpoint ? mine.filter((m) => !seen.has(m.k)).map((m) => ({ ...m, pending: true })) : [];
     const all = [...pending, ...approved.slice().sort((a, b) => b.t - a.t)];
     list.innerHTML = all.length ? all.map((e) => `<li class="note${e.pending ? " pending" : ""}" style="--rot:${rot(e.k + e.name + e.t)}deg">
-        <span class="note-mood" aria-hidden="true">${MOODS[e.mood]}</span>
+        <span class="note-mood" aria-hidden="true">${e.emoji || MOODS[e.mood]}</span>
         <p class="note-msg">${esc(e.msg)}</p>
         <p class="note-by"><b>${esc(e.name)}</b> <time>${fmt(e.t)}</time>${e.pending ? ' <em>awaiting approval</em>' : ""}</p></li>`).join("")
       : `<li class="note-empty">${failed ? "The notes could not load just now. Reload to try again." : "No signatures yet. Be the first to sign."}</li>`;

@@ -3,7 +3,7 @@
 (() => {
   const cfg = (window.SITE && window.SITE.guestbook) || {};
   const base = (cfg.endpoint || "").replace(/\/$/, ""), apiKey = cfg.apiKey || "";
-  const MOODS = ["😍", "🤏", "💚","🤍", "🤩", "🔥", "🫶"], MAX_NAME = 24, MAX_MSG = 240;
+  const MOODS = ["😍", "🤏", "👌","🤍", "🤩", "🔥", "🫶","🫡","❤️","⭐","🌈","😎"], MAX_NAME = 42, MAX_MSG = 240;
   const $ = (s) => document.querySelector(s);
   const el = (tag, props = {}, ...kids) => {
     const e = document.createElement(tag);
@@ -68,6 +68,10 @@
     return r.json();
   };
 
+  // A hand-picked emoji (set on the moderation page) is only honoured if it really is emoji and nothing else.
+  const onlyEmoji = (v) => typeof v === "string" && v.length > 0 && v.length <= 16 && !/[\x20-\x7e]/.test(v) &&
+    /^[\p{Extended_Pictographic}\p{Emoji_Component}\u200d\ufe0f]+$/u.test(v) && /[\p{Extended_Pictographic}\p{Regional_Indicator}]/u.test(v) ? v : "";
+
   /*  data  */
   let notes = [], filter = "pending", busy = false;
   const str = (v, n) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, n);
@@ -75,7 +79,7 @@
   const load = async () => {
     const o = (await api("guestbook")) || {};
     notes = Object.entries(o).filter(([, v]) => v && typeof v === "object").map(([k, v]) => ({
-      k, name: str(v.name, MAX_NAME), msg: str(v.msg, MAX_MSG), mood: Math.max(0, Math.min(MOODS.length - 1, Math.floor(+v.mood) || 0)), t: +v.t || 0, ok: v.ok === true
+      k, name: str(v.name, MAX_NAME), msg: str(v.msg, MAX_MSG), mood: Math.max(0, Math.min(MOODS.length - 1, Math.floor(+v.mood) || 0)), emoji: onlyEmoji(v.emoji), t: +v.t || 0, ok: v.ok === true
     })).sort((a, b) => b.t - a.t);
   };
 
@@ -109,13 +113,25 @@
     const edit = () => {
       const name = el("input", { type: "text", maxlength: MAX_NAME, value: n.name, "aria-label": "Name" });
       const msg = el("textarea", { maxlength: MAX_MSG, "aria-label": "Message" }); msg.value = n.msg;
+      // emoji: one of the guestbook's own, or any other typed into the box (which wins)
+      let mood = n.mood;
+      const custom = el("input", { type: "text", maxlength: 16, value: n.emoji || "", placeholder: "or type any emoji", "aria-label": "Any other emoji" });
+      const picks = MOODS.map((m, i) => el("button", { type: "button", "aria-pressed": String(!n.emoji && i === n.mood), "aria-label": "emoji " + m,
+        onclick: () => { mood = i; custom.value = ""; picks.forEach((p, j) => p.setAttribute("aria-pressed", String(j === i))); } }, m));
+      custom.addEventListener("input", () => picks.forEach((p, j) => p.setAttribute("aria-pressed", String(!custom.value && j === mood))));
+      const save = () => {
+        const typed = custom.value.trim();
+        if (typed && !onlyEmoji(typed)) { setMsg($("#dashMsg"), "That box takes emoji only.", "err"); return; }
+        act(n, { name: str(name.value, MAX_NAME), msg: str(msg.value, MAX_MSG), mood, emoji: typed }, "Saved.");
+      };
       body.replaceChildren(el("div", { class: "ga-edit" }, name, msg,
+        el("div", { class: "ga-tabs ga-emoji", role: "group", "aria-label": "Emoji" }, picks), custom,
         el("div", { class: "ga-actions" },
-          el("button", { class: "btn btn-primary", type: "button", onclick: () => act(n, { name: str(name.value, MAX_NAME), msg: str(msg.value, MAX_MSG) }, "Saved.") }, "Save"),
+          el("button", { class: "btn btn-primary", type: "button", onclick: save }, "Save"),
           el("button", { class: "btn btn-ghost", type: "button", onclick: view }, "Cancel"))));
       msg.focus();
     };
-    wrap.append(el("div", { class: "ga-mood", "aria-hidden": "true" }, MOODS[n.mood]), body);
+    wrap.append(el("div", { class: "ga-mood", "aria-hidden": "true" }, n.emoji || MOODS[n.mood]), body);
     view();
     return wrap;
   }

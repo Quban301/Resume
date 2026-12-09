@@ -25,19 +25,21 @@ The terminal in the About section is real. Type `help` to see everything.
 | `ls [-a]`, `cat <file>` | Poke around the files (there is a hidden one) |
 | `skills`, `projects` | The toolbox and what's been built |
 | `play snake` / `snake` | Snake where the food is your skills |
-| `sudoku [easy\|medium\|hard]` | Sudoku with generated, uniquely solvable puzzles |
+| `arcade` | A pop-up listing every game; pick one to start it |
+| `dash` | A one-button runner in the style of Geometry Dash |
 | `minesweeper [easy|medium|hard]` | Classic Minesweeper (first click is always safe) |
 | `typefall` / `type` | A ZType-style game: type the falling words before they land |
 | `defend` | Network Defender: click infected nodes in the background network |
 | `crt` | Retro CRT mode |
 | `guestbook`, `theme`, `hire`, `achievements`, `clear` | Utilities |
 
-While Snake, Sudoku or Typefall is running, the game takes over the whole terminal window. Esc exits. Scrolling away pauses the game and gives the keyboard back, so WASD and typing work everywhere else.
+While Snake, Dash, Minesweeper or Typefall is running, the game takes over the whole terminal window. Esc exits. Scrolling away pauses the game and gives the keyboard back, so WASD and typing work everywhere else.
 
 ### Games
 
 - **Snake**: grid sized to the window, skills as food, swipe controls on touch.
-- **Sudoku**: arrows or WASD to move, 1-9 to place, `N` for pencil notes, `H` for a hint, `X` for a new puzzle, or use the on-screen number pad. Wrong digits show red; best times are saved per difficulty.
+- **Dash**: Space, Up or tap to jump (hold to keep jumping). Five fixed levels that build on each other: Emerald Steps (spikes, blocks and a ship flight), Springboard (jump pads), Orbit (mid-air jump orbs), Upside Down (gravity portals) and Crown Jewel (all of it, with tighter timing). Pick a level on the start screen (click or keys 1-5, or type `dash 3`). The end wall pulls you in, then shows your attempts, jumps and time. Pick the cube's expression with a click or ← →. Best distances and your icon are saved.
+- **Sound**: effects from Kenney's CC0 packs (`assets/sfx/`), with a Sound on/off switch in the game bar and the achievements panel.
 - **Minesweeper**: click to reveal, right-click (or long-press on touch, or the Flag button) to flag, click a satisfied number to chord. Arrow keys + Space/F also work. Hard needs a wider window.
 - **Typefall**: words from the skills list fall; type their letters to lock on and shoot. Five lives, rising levels, combo and accuracy tracking. On touch, tap the game to raise the keyboard.
 - **Network Defender**: infected nodes appear in the background network; click them to patch before nine breaches get through.
@@ -49,7 +51,7 @@ A trophy button in the nav tracks hidden achievements, with an Xbox-style unlock
 | Achievement | How to unlock |
 | --- | --- |
 | Hungry for skills | Eat 5 skills in terminal Snake |
-| Number cruncher | Solve a Sudoku in the terminal |
+| Leap of Faith | Clear five obstacles in one run of Dash |
 | Touch typist | Shoot down 20 words in Typefall |
 | Patch Tuesday | Patch 10 infected nodes in Network Defender |
 | Old school | Enter the Konami code (up up down down left right left right B A) |
@@ -75,8 +77,12 @@ js/tree.js        competency tree
 js/darkroom.js    projects gallery + loupe
 js/fun.js         storage, confetti, achievements, Konami, leaf trail
 js/clock.js       nav flip clock (flip / Roman)
+js/arcade.js      pops a running game out into a cabinet with score and pixel hearts
+css/jewel.css     green, gold-trim and blush theme (plus the arcade styles), loaded after style.css
 js/terminal.js    terminal + Snake
-js/games.js       Sudoku + Typefall
+js/games.js       Dash, Typefall, Minesweeper
+js/dash-level.js  the Dash levels and physics
+js/sfx.js         game sound effects
 js/defender.js    Network Defender
 js/preloader.js   loading screen logic (what to wait for, and for how long)
 js/preloader-fx.js  the boot-screen canvas animation
@@ -130,7 +136,7 @@ Visitors can only create notes. A note is published straight away (`ok: true`) o
 
 ### Moderating
 
-Open `/guestbook/` on your site and sign in. Pending notes can be approved, edited or denied; approved notes can be unpublished, edited or deleted. Notes containing links are flagged. Your session lives in the tab only and ends when you close it.
+Open `/guestbook/` on your site and sign in. Pending notes can be approved, edited or denied; approved notes can be unpublished, edited or deleted. Editing a note also lets you change its emoji, either to one of the guestbook's own or to any other you type. Notes containing links are flagged. Your session lives in the tab only and ends when you close it.
 
 A visitor sees their own pending note marked "awaiting approval". If you deny it, it disappears from their view the next time they load the guestbook.
 

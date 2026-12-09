@@ -5,7 +5,7 @@
   const el = document.getElementById("preloader"), cv = el && el.querySelector(".preloader__fx");
   if (!cv) return;
   const g = cv.getContext("2d"), reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const BG = "#020604", COLORS = ["181,255,92", "61,220,132", "45,212,191", "140,255,122"], INTRO = 1.2, BOOM = 550; // seconds of intro, ms of explosion
+  const BG = "#020604", COLORS = ["52,211,153", "242,207,107", "16,185,129", "246,186,200"], INTRO = 1.2, BOOM = 550; // seconds of intro, ms of explosion
   let W = 0, H = 0, cx = 0, cy = 0, M = 0;
 
   const size = () => {

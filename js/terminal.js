@@ -13,10 +13,12 @@
   /*  Snake: the food is your skills  */
   const Snake = (() => {
     // While it's running, Snake becomes the terminal: the grid is sized to fill the whole window.
-    const CELL = 20, hint = root.querySelector(".term-bar em"), hintText = hint ? hint.textContent : "";
+    let CELL = 20;
+    const hint = root.querySelector(".term-bar em"), hintText = hint ? hint.textContent : "";
     let COLS = 22, ROWS = 14;
     const g = cv.getContext("2d");
     const fit = () => {
+      CELL = body.clientWidth > 900 ? 26 : 20;
       COLS = Math.max(12, Math.floor(body.clientWidth / CELL)); ROWS = Math.max(9, Math.floor(body.clientHeight / CELL));
       cv.width = COLS * CELL; cv.height = ROWS * CELL; cv.style.width = cv.width + "px"; cv.style.height = cv.height + "px";
     };
@@ -39,14 +41,14 @@
       if (head.x < 0 || head.y < 0 || head.x >= COLS || head.y >= ROWS || snake.some((s) => s.x === head.x && s.y === head.y)) return over();
       snake.unshift(head);
       if (head.x === food.x && head.y === food.y) {
-        score++; toastText = "+ " + food.name; toastT = performance.now();
+        score++; Site.sfx?.play("eat"); toastText = "+ " + food.name; toastT = performance.now();
         if (score === 5) Site.achv.unlock("snake");
         placeFood(); run();
       } else snake.pop();
       draw();
     }
     function over() {
-      clearInterval(timer); state = "over";
+      clearInterval(timer); state = "over"; Site.sfx?.play("over");
       if (score > best) { best = score; Site.store.set("snake", best); }
       draw();
     }
@@ -66,8 +68,8 @@
         g.beginPath(); g.roundRect(s.x * CELL + 1.5, s.y * CELL + 1.5, CELL - 3, CELL - 3, i === 0 ? 7 : 5); g.fill();
       });
       g.textAlign = "left"; g.font = "600 12px 'JetBrains Mono', monospace"; g.fillStyle = "#8fa595";
-      g.fillText(`score ${score}   best ${best}`, 8, 16);
-      if (toastText && performance.now() - toastT < 1400) { g.fillStyle = "#3ddc84"; g.fillText(toastText, 8, 32); }
+      Site.arcade?.hud({ title: "SNAKE", max: 1, hearts: state === "over" ? 0 : 1, stats: [["SCORE", score], ["BEST", Math.max(best, score)]] });
+      if (toastText && performance.now() - toastT < 1400) { g.fillStyle = "#3ddc84"; g.fillText(toastText, 8, 18); }
       if (state !== "run") {
         g.fillStyle = "rgba(3,10,6,.72)"; g.fillRect(0, 0, cv.width, cv.height);
         g.textAlign = "center"; g.fillStyle = "#e4efe6"; g.font = "700 18px 'JetBrains Mono', monospace";
@@ -112,15 +114,15 @@
 
     function start() {
       if (state !== "off" || root.classList.contains("playing")) return;
-      root.classList.add("playing"); cv.hidden = false; input.blur(); fit(); reset();
+      root.classList.add("playing"); Site.arcade?.enter(); cv.hidden = false; input.blur(); fit(); reset();
+      Site.sfx?.preload(); Site.sfx?.play("start");
       if (hint) hint.textContent = "Esc to exit";
       addEventListener("keydown", onKey, true);
-      root.scrollIntoView({ block: "center", behavior: Site.reduced ? "auto" : "smooth" });
       print('<span class="o">Snake started. Eat your skills. Esc to quit.</span>');
     }
     function stop() {
       if (state === "off") return;
-      clearInterval(timer); state = "off"; cv.hidden = true; root.classList.remove("playing");
+      clearInterval(timer); state = "off"; cv.hidden = true; root.classList.remove("playing"); Site.arcade?.exit();
       if (hint) hint.textContent = hintText;
       removeEventListener("keydown", onKey, true);
       print(`<span class="o">Snake over. Score ${score}, best ${best}.</span>`);
@@ -138,7 +140,7 @@
   };
   const help = [
     ["help", "this list"], ["whoami / codename", "who is this"], ["ls [-a]", "list files"], ["cat &lt;file&gt;", "read a file"], ["skills", "everything in the toolbox"],
-    ["projects", "what I've built"], ["play snake", "eat your skills"], ["sudoku [easy|medium|hard]", "classic sudoku"], ["minesweeper [easy|medium|hard]", "classic minesweeper"], ["typefall", "type the falling words before they land"], ["defend", "Network Defender: patch the infected nodes"], ["crt", "retro mode"], ["guestbook", "go sign the guestbook"], ["achievements", "secrets found so far"], ["clear", "clean up"]
+    ["projects", "what I've built"], ["arcade", "all the games in one place"], ["snake", "eat my skills"], ["dash [1-5]", "five levels of spikes, pads, orbs and gravity"], ["minesweeper", "classic minesweeper"], ["typefall", "type the falling words before they land"], ["defend", "Network Defender: patch the infected nodes"], ["crt", "retro mode"], ["guestbook", "go sign the guestbook"], ["achievements", "secrets found so far"], ["clear", "clean up"]
   ];
   const games = new Set(); // names registered through Site.terminal.add, playable via `play <name>`
   const C = {
@@ -155,7 +157,7 @@
       if (g === "snake") Snake.start();
       else if (g === "defender") Site.defender?.start();
       else if (games.has(g)) C[g](a.slice(1));
-      else o("play what? try: play snake, sudoku, minesweeper, typefall, defender");
+      else o("play what? try: play snake, dash, minesweeper, typefall, defender");
     },
     snake() { Snake.start(); },
     defend() { Site.defender?.start(); },
