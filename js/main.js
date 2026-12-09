@@ -150,8 +150,8 @@
   let W, H, pts = [], mouse = { x: -999, y: -999 }, hidden = document.hidden, running = false;
   const accent = () => netColor || (netColor = getComputedStyle(root).getPropertyValue("--net").trim() || "#2f8f4e");
   const NET = {
-    ctx, hooks: [], force: false, repel: true, onSpecial: null,
-    get pts() { return pts; }, get W() { return W; }, get H() { return H; },
+    hooks: [], force: false, repel: true, onSpecial: null,
+    get pts() { return pts; },
     color: () => accent(),
     kick: () => { if (!running) draw(); }
   };
@@ -204,7 +204,6 @@
 
   /*  Contact: copy email */
   const copyEmail = () => (navigator.clipboard ? navigator.clipboard.writeText(S.email) : Promise.reject()).then(() => say("Email copied ✓"), () => say(S.email));
-  $("#copyEmail")?.addEventListener("click", copyEmail);
 
   /* Command palette */
   const pal = $("#palette"), inp = $("#paletteInput"), list = $("#paletteList");

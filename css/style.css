@@ -8,9 +8,6 @@
   --border: rgba(40,70,45,.16);
   --text: #18281d;
   --muted: #55675a;
-  --accent: #2a8a4a;
-  --accent-2: #6fa02c;
-  --accent-3: #1f8a7a;
   --on-accent: #f6fff4;
   --net: #2f8f4e;
   --tree: #2c6b43;
@@ -32,9 +29,6 @@
   --border: rgba(190,255,205,.12);
   --text: #e4efe6;
   --muted: #8fa595;
-  --accent: #3ddc84;
-  --accent-2: #b5e655;
-  --accent-3: #2dd4bf;
   --on-accent: #03140a;
   --net: #3ddc84;
   --tree: #46d58a;
@@ -102,7 +96,6 @@ kbd {
   color: var(--muted);
 }
 ::selection {
-  background: var(--accent);
   color: var(--on-accent);
 }
 :focus-visible {
@@ -111,17 +104,6 @@ kbd {
   border-radius: 6px;
 }
 
-.progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 100%;
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  background: var(--grad);
-  z-index: 100;
-}
 .noise {
   position: fixed;
   inset: 0;
@@ -178,19 +160,6 @@ kbd {
   gap: 10px;
   font: 700 1.05rem var(--font-mono);
 }
-.logo-mark {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--grad);
-  color: var(--on-accent);
-  font-size: .85rem;
-}
-.logo-text span {
-  color: var(--accent);
-}
 .nav-links {
   display: flex;
   gap: 4px;
@@ -204,7 +173,6 @@ kbd {
 }
 .nav-links a:hover,
 .nav-links a.active {
-  color: var(--text);
   background: var(--surface-2);
 }
 .nav-actions {
@@ -290,12 +258,9 @@ main,
 }
 .section-head .idx {
   font: 500 .9rem var(--font-mono);
-  color: var(--accent);
 }
 .section-head i {
   flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, var(--border), transparent);
 }
 .section-lead {
   color: var(--muted);
@@ -326,11 +291,8 @@ main,
   transition: transform .25s, box-shadow .25s, border-color .25s, background .25s;
 }
 .btn-primary {
-  background: var(--grad);
-  color: var(--on-accent);
   border-color: transparent;
   font-weight: 600;
-  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 .btn-primary:hover {
   box-shadow: 0 14px 40px -8px color-mix(in srgb, var(--accent) 80%, transparent);
@@ -343,10 +305,6 @@ main,
 }
 .btn-ghost {
   background: var(--surface);
-}
-.btn-ghost:hover {
-  border-color: var(--accent);
-  background: var(--surface-2);
 }
 
 /* HERO  */
@@ -459,7 +417,6 @@ main,
 }
 .hero-hi {
   font: 400 clamp(1.1rem, 2.4vw, 1.6rem) var(--font-mono);
-  color: var(--accent);
   letter-spacing: 0;
 }
 .glitch {
@@ -469,7 +426,6 @@ main,
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  background-size: 200% 100%;
   animation: shimmer 8s linear infinite;
 }
 @keyframes shimmer {
@@ -508,11 +464,7 @@ main,
   font: 500 clamp(1.1rem, 2.6vw, 1.7rem) var(--font-display);
   min-height: 1.6em;
 }
-.typed {
-  color: var(--accent);
-}
 .caret {
-  color: var(--accent);
   animation: blink 1s steps(2) infinite;
   margin-left: 2px;
 }
@@ -546,10 +498,8 @@ main,
 .hero-stats b {
   display: block;
   font: 700 clamp(1.7rem, 4vw, 2.4rem) var(--font-display);
-  background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
 }
 .hero-stats span {
   font-size: .8rem;
@@ -597,9 +547,7 @@ main,
   align-items: center;
 }
 .profile {
-  border: 1px solid var(--border);
   border-radius: 26px 26px 26px 80px;
-  background: #0b1a12;
   color: #dcebdc;
   overflow: hidden;
   box-shadow: var(--shadow);
@@ -1385,7 +1333,6 @@ html {
 }
 .job-date {
   font: 500 .78rem var(--font-mono);
-  color: var(--accent);
 }
 .job h3 {
   font-size: 1.35rem;
@@ -1414,7 +1361,6 @@ html {
   content: "▹";
   position: absolute;
   left: 0;
-  color: var(--accent);
 }
 .job .tags {
   display: flex;
@@ -1595,10 +1541,6 @@ html {
   border-radius: 28px;
   border: 1px solid var(--border);
   overflow: hidden;
-  background:
-      radial-gradient(60% 80% at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
-      radial-gradient(50% 60% at 100% 100%, color-mix(in srgb, var(--accent-3) 16%, transparent), transparent 70%),
-      var(--surface);
 }
 .contact-card h3 {
   font-size: clamp(1.8rem, 5vw, 3.4rem);
@@ -1726,7 +1668,6 @@ html {
   left: 50%;
   transform: translate(-50%, 30px);
   opacity: 0;
-  z-index: 300;
   padding: 12px 22px;
   border-radius: 12px;
   background: var(--accent);
@@ -1936,9 +1877,6 @@ html {
 }
 #arena[hidden] {
   display: none;
-}
-.terminal.playing.stack .term-body {
-  height: min(440px, 86vh);
 }
 
 /* ============ FUN: confetti, leaf trail, secrets badge ============ */
@@ -2182,7 +2120,6 @@ html {
     display: none;
   }
   .trophy-btn {
-    padding: 0 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2447,7 +2384,6 @@ html {
   color: var(--muted);
 }
 .achv-panel li.on .achv-medal {
-  background: radial-gradient(circle at 35% 30%, #fff1b0, #f5c84b 55%, #b9831a);
   color: #3a2a00;
 }
 .achv-txt {
@@ -2518,7 +2454,6 @@ html {
   margin-left: 1px;
   border-radius: 50%;
   color: #3a2a00;
-  background: radial-gradient(circle at 35% 28%, #fff7c8, #f5c84b 52%, #b9831a);
   box-shadow: inset 0 -3px 6px rgba(120,70,0,.4);
 }
 .xb__medal svg {
@@ -2896,7 +2831,6 @@ html.crt body::after {
 }
 @media (max-width: 860px) {
   .gb {
-    grid-template-columns: 1fr;
   }
   .gb-form {
     position: static;

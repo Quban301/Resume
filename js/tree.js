@@ -4,7 +4,6 @@
   const host = document.getElementById("competencyTree");
   if (!host) return;
 
-  const NS = "http://www.w3.org/2000/svg";
   const W = 1200, H = 820, CX = 600, BASE = 700, FORK = 540, CY = 520, RX = 330, RY = 270;
   const rad = (d) => (d * Math.PI) / 180;
   const f = (n) => n.toFixed(1);

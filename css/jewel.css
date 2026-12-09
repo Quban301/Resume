@@ -28,16 +28,6 @@
 }
 
 /*  brand, hero */
-.logo-mark {
-  border: 2px solid transparent;
-  background:
-    var(--metal) padding-box,
-    var(--gold-ring) border-box;
-  background-size: 220% 100%, 100% 100%;
-  color: #fff;
-  text-shadow: 0 1px 3px rgba(0,0,0,.55);
-  box-shadow: 0 3px 6px -1px rgba(0,0,0,.45);
-}
 .logo-text span {
   color: var(--gold);
 }
@@ -453,7 +443,6 @@ html.arcade-open :is(#network, .cursor-glow, .noise, .nav, main, .footer) {
   z-index: 450;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .logo-mark,
   .glitch {
     animation: shimmer 7s linear infinite;
   }

@@ -39,5 +39,5 @@
       source.connect(gain); gain.connect(c.destination); source.start();
     });
   };
-  Site.sfx = { play, files: FILES, preload: () => { if (!muted()) Object.keys(FILES).forEach(load); } };
+  Site.sfx = { play, preload: () => { if (!muted()) Object.keys(FILES).forEach(load); } };
 })();

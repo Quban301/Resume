@@ -1,6 +1,6 @@
 /* The About-section terminal is real: type commands, find secrets, play Snake. */
 (() => {
-  const Site = window.Site, S = Site.S, esc = Site.esc, say = Site.say;
+  const Site = window.Site, S = Site.S, esc = Site.esc;
   const root = document.getElementById("terminal");
   if (!root) return;
   const out = root.querySelector("#termOut"), input = root.querySelector("#termIn"), body = root.querySelector(".term-body"), cv = root.querySelector("#snake");

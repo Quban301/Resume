@@ -13,11 +13,11 @@
     const objects = [], ends = [], zones = [];
     let x = 16, piece = 0, open = null;
     const add = (o) => { o.id = objects.length; objects.push(o); return o; };
-    const solid = (o) => { o.piece = piece; ends[piece - 1] = Math.max(ends[piece - 1] || 0, o.x + o.w); return add(o); };
+    const solid = (o) => { ends[piece - 1] = Math.max(ends[piece - 1] || 0, o.x + o.w); return add(o); };
     const k = {
       go: (n) => { x += n; },
-      spikes: (n, gap, y = 0) => { piece++; for (let i = 0; i < n; i++) solid({ t: "spike", x: x + i, y, w: 1 }); x += n + gap; },
-      hang: (n, gap, y = CEIL) => { piece++; for (let i = 0; i < n; i++) solid({ t: "spike", x: x + i, y, w: 1, down: true }); x += n + gap; },
+      spikes: (n, gap) => { piece++; for (let i = 0; i < n; i++) solid({ t: "spike", x: x + i, y: 0, w: 1 }); x += n + gap; },
+      hang: (n, gap) => { piece++; for (let i = 0; i < n; i++) solid({ t: "spike", x: x + i, y: CEIL, w: 1, down: true }); x += n + gap; },
       block: (w, h, gap, y = 0) => { piece++; solid({ t: "block", x, y, w, h }); x += w + gap; },
       // the next ones place relative to the cursor without moving it
       slab: (dx, w, h, y = 0) => { piece++; solid({ t: "block", x: x + dx, y, w, h }); },

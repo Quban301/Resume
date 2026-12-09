@@ -10,7 +10,7 @@
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const pad2 = (n) => String(n).padStart(2, "0");
   const clock = (s) => `${pad2(Math.floor(s / 60))}:${pad2(Math.floor(s % 60))}`;
-  const C = { bg: "#06130b", panel: "#0b1a12", ink: "#e4efe6", dim: "#8fa595", green: "#3ddc84", lime: "#b5e655", gold: "#e8c97a", red: "#ff6b6b" };
+  const C = { bg: "#06130b", ink: "#e4efe6", dim: "#8fa595", green: "#3ddc84", lime: "#b5e655", gold: "#e8c97a", red: "#ff6b6b" };
 
   let W = 0, H = 0, game = null, raf = 0;
   const fit = () => {
@@ -47,9 +47,9 @@
   }
   const frame = (t) => { raf = requestAnimationFrame(frame); if (game && game.frame) game.frame(t); };
 
-  function open(next, stack) {
+  function open(next) {
     if (T.busy) { print('<span class="o">Finish (or Esc out of) the current game first.</span>'); return false; }
-    root.classList.add("playing"); root.classList.toggle("stack", !!stack); Site.arcade?.enter();
+    root.classList.add("playing"); Site.arcade?.enter();
     cv.hidden = false; input.blur(); fit();
     if (hint) hint.textContent = "Esc to exit";
     game = next; addEventListener("keydown", onKey, true);
@@ -60,7 +60,7 @@
     if (!game) return;
     const msg = game.stop ? game.stop() : "";
     game = null; cancelAnimationFrame(raf); kb.blur();
-    cv.hidden = true; root.classList.remove("playing", "stack"); Site.arcade?.exit();
+    cv.hidden = true; root.classList.remove("playing"); Site.arcade?.exit();
     if (hint) hint.textContent = hintText;
     removeEventListener("keydown", onKey, true);
     if (msg) print(`<span class="o">${msg}</span>`);
@@ -417,8 +417,7 @@
       },
       pause() { held = false; if (state === "run") state = "paused"; },
       resize() { if (state === "run") state = "paused"; },
-      stop() { record(); return `Dash over. Level ${lv + 1} best ${best()}% after ${attempts} attempt${attempts === 1 ? "" : "s"}.`; },
-      get _s() { return { level: lv + 1, ship: s.ship, g: s.g, state, x: s.x, y: s.y, percent: percent(), attempts, jumps, time, cleared, face }; }
+      stop() { record(); return `Dash over. Level ${lv + 1} best ${best()}% after ${attempts} attempt${attempts === 1 ? "" : "s"}.`; }
     };
   };
 
@@ -538,9 +537,7 @@
       },
       pause() { if (state === "run") state = "paused"; },
       resize() { if (state === "run") state = "paused"; words.forEach((w) => { w.x = Math.min(W - 14 - w.w / 2, w.x); }); },
-      stop() { if (score > best) Site.store.set("typefall", score); return `Typefall over. ${kills} words, ${score} pts.`; },
-      // exposed for tests
-      get _s() { return { words, target, state, score, lives, level, kills, combo }; }
+      stop() { if (score > best) Site.store.set("typefall", score); return `Typefall over. ${kills} words, ${score} pts.`; }
     };
   };
 
@@ -698,24 +695,19 @@
       frame() { if (dirty || (placed && !over && secs() !== lastShown)) draw(); },
       pause() { dirty = true; },
       resize() { dirty = true; },
-      stop() { return won ? "Minesweeper cleared." : "Minesweeper closed."; },
-      // exposed for tests
-      get _s() { return { mine, adj, rev, flag, over, won, safe, placed, ROWS, COLS }; },
-      _reveal: reveal, _flag: toggleFlag
+      stop() { return won ? "Minesweeper cleared." : "Minesweeper closed."; }
     };
   };
 
   /*  commands  */
-  Site.games = {};
-  T.add(["dash", "geometry"], (a) => { const d = Dash((parseInt(a && a[0], 10) || 1) - 1); Site.games.dash = d; open(d, false); });   // "dash 3" opens level 3
+  T.add(["dash", "geometry"], (a) => { open(Dash((parseInt(a && a[0], 10) || 1) - 1)); });   // "dash 3" opens level 3
   T.add(["minesweeper", "mines", "sweeper"], (a) => {
     const level = (a && a[0] || "easy").toLowerCase();
     if (!SWEEP[level]) { print('<span class="o">minesweeper what? try: minesweeper easy | medium | hard</span>'); return; }
     if (level === "hard" && body.clientWidth < 560) { print('<span class="o">Hard needs a wider window. Try medium.</span>'); return; }
-    const m = Minesweeper(level); Site.games.minesweeper = m;
-    open(m, false);
+    open(Minesweeper(level));
   });
-  T.add(["typefall", "type"], () => { const t = Typefall(); Site.games.typefall = t; open(t, false); });
+  T.add(["typefall", "type"], () => { open(Typefall()); });
 
   /* ARCADE: the "arcade" command lists every game in a pop-up; picking one starts it. */
   const MENU = [
