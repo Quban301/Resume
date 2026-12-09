@@ -8,7 +8,7 @@
 
   const endpoint = ((S.guestbook && S.guestbook.endpoint) || "").replace(/\/$/, "");
   const MOODS = ["😍", "🤏", "👌","🤍", "🤩", "🔥", "🫶","🫡","❤️","⭐","🌈","😎"];
-  const MAX_NAME = 24, MAX_MSG = 240, COOLDOWN = 60000;
+  const MAX_NAME = 42, MAX_MSG = 240, COOLDOWN = 60000;
   const form = host.querySelector("#gbForm"), list = host.querySelector("#gbList"), meta = host.querySelector("#gbMeta");
   const name = form.elements.name, msg = form.elements.msg, count = host.querySelector("#gbCount"), moods = host.querySelector("#gbMoods");
   let mood = 0, approved = [], mine = store.get("gb.mine", []), lastPost = store.get("gb.last", 0);
