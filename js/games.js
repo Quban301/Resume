@@ -422,16 +422,28 @@
   };
 
   /* TYPEFALL: words fall, type them before they land */
-  const extras = ["commit", "merge", "deploy", "docker", "kernel", "socket", "branch", "lambda", "cache", "query", "token", "regex", "async", "stack", "queue", "patch", "debug", "build", "schema", "router", "binary", "syntax", "thread", "server", "client", "cookie", "script", "module", "linter", "proxy", "cipher", "daemon", "bytes", "scope", "yield"];
+  const extras = (
+    "commit merge branch rebase clone fetch push pull diff stash tag release debug build compile deploy refactor linter syntax script module package " +
+    "import export function method class object array string integer boolean float null void const static public private return loop recursion closure " +
+    "callback promise async await thread mutex lambda generic interface abstract inherit pointer reference scope yield iterator exception variable " +
+    "operator constant parameter argument compiler runtime bytecode framework library query schema table column index cursor trigger view join select " +
+    "insert update delete rollback database replica shard backup migration record primary foreign sorting hashing tuple vector graph tree node queue stack " +
+    "heap buffer cache binary bytes server client router socket proxy gateway firewall packet protocol domain request response header payload session " +
+    "cookie token webhook endpoint frontend backend browser render hosting latency bandwidth network subnet ethernet wireless https oauth json yaml html " +
+    "markup cipher encrypt decrypt hash salt malware phishing exploit patch sandbox audit breach firmware kernel daemon password keychain signature " +
+    "checksum spoofing botnet ransomware trojan docker container cluster pipeline artifact monitor logging metrics alert uptime rollout scaling serverless " +
+    "terminal console shell command process memory storage volume instance region cloud devops agile sprint backlog ticket review model prompt dataset " +
+    "training inference embedding neural layer agent retrieval context pixel regex"
+  ).split(" ");
   const bank = [...new Set([...T.skills.map((s) => s.toLowerCase()).filter((s) => /^[a-z]{3,10}$/.test(s)), ...extras])];
 
   const Typefall = () => {
-    let words, target, particles, lasers, stars, score, lives, level, kills, combo, hits, misses, state, best = Site.store.get("typefall", 0);
+    let words, target, particles, pellets, stars, score, lives, level, kills, combo, hits, misses, state, best = Site.store.get("typefall", 0);
     let spawnIn, last = 0, flash = 0, banner = "", bannerT = 0;
     const FONT = 21;
 
     const reset = () => {
-      words = []; target = null; particles = []; lasers = []; score = 0; lives = 5; level = 1; kills = 0; combo = 0; hits = 0; misses = 0;
+      words = []; target = null; particles = []; pellets = []; score = 0; lives = 5; level = 1; kills = 0; combo = 0; hits = 0; misses = 0;
       spawnIn = 0.4; state = "ready"; flash = 0; last = 0;
       stars = Array.from({ length: 46 }, () => ({ x: Math.random() * W, y: Math.random() * H, z: 0.3 + Math.random() }));
     };
@@ -451,10 +463,9 @@
       state = "over"; Site.sfx?.play("over");
       if (score > best) { best = score; Site.store.set("typefall", best); }
     };
+    // The word is beaten on the last keystroke; it stops falling and bursts when that pellet lands.
     const kill = (w) => {
-      score += w.text.length * 10 + combo * 2; kills++; words.splice(words.indexOf(w), 1); target = null;
-      Site.sfx?.play("zap");
-      burst(w.x, w.y, C.green, 16); burst(w.x, w.y, C.gold, 6);
+      score += w.text.length * 10 + combo * 2; kills++; w.dead = true; target = null;
       if (kills === 20) Site.achv.unlock("typist");
       if (kills % 8 === 0) { Site.sfx?.play("level"); level++; banner = `LEVEL ${level}`; bannerT = performance.now(); }
     };
@@ -467,13 +478,14 @@
       if (!/^[a-z]$/i.test(k)) return false;
       const ch = k.toLowerCase();
       if (!target) {
-        const pick = words.filter((w) => w.text[0] === ch).sort((a, b) => b.y - a.y)[0];
+        const pick = words.filter((w) => !w.dead && w.text[0] === ch).sort((a, b) => b.y - a.y)[0];
         if (pick) target = pick;
       }
       if (target && target.text[target.typed] === ch) {
         target.typed++; hits++; combo++; Site.sfx?.play("key");
-        lasers.push({ x: target.x, y: target.y, t: 0.09 });
-        if (target.typed === target.text.length) kill(target);
+        const final = target.typed === target.text.length;
+        pellets.push({ x: W / 2, y: H - 36, w: target, last: final });   // one pellet per letter, from the ship's nose
+        if (final) kill(target);
       } else { misses++; combo = 0; flash = 0.18; Site.sfx?.play("bad"); }
       return true;
     };
@@ -482,6 +494,7 @@
       if (spawnIn <= 0) { spawn(); spawnIn = Math.max(0.55, 2.1 - level * 0.16) * (0.8 + Math.random() * 0.5); }
       const floor = H - 44;
       for (const w of [...words]) {
+        if (w.dead) continue;
         w.y += w.v * dt;
         if (w.y >= floor) {
           words.splice(words.indexOf(w), 1); if (target === w) target = null;
@@ -489,6 +502,19 @@
           if (lives <= 0) { finish(); break; }
         }
       }
+    };
+    // Pellets chase their word (it is still falling) and chip it where they hit.
+    const fly = (dt) => {
+      const step = Math.max(900, H * 2.2) * dt;
+      pellets = pellets.filter((p) => {
+        const tx = p.w.x, ty = p.w.y - FONT * 0.3, dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy);
+        if (d > step + 4) { p.x += (dx / d) * step; p.y += (dy / d) * step; return true; }
+        if (p.last) {
+          words.splice(words.indexOf(p.w), 1); Site.sfx?.play("zap");
+          burst(tx, ty, C.green, 16); burst(tx, ty, C.gold, 8);
+        } else burst(tx, ty, C.lime, 4);
+        return false;
+      });
     };
     function draw() {
       g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
@@ -498,7 +524,6 @@
       // ground line + ship
       g.strokeStyle = "rgba(61,220,132,.25)"; g.setLineDash([4, 6]); g.beginPath(); g.moveTo(0, H - 44); g.lineTo(W, H - 44); g.stroke(); g.setLineDash([]);
       const sx = W / 2, sy = H - 22, ang = target ? Math.atan2(target.y - sy, target.x - sx) + Math.PI / 2 : 0;
-      for (const l of lasers) { g.strokeStyle = `rgba(181,230,85,${Math.min(1, l.t / 0.09)})`; g.lineWidth = 2; g.beginPath(); g.moveTo(sx, sy); g.lineTo(l.x, l.y + 6); g.stroke(); }
       g.save(); g.translate(sx, sy); g.rotate(ang); g.fillStyle = C.green; g.beginPath(); g.moveTo(0, -14); g.lineTo(11, 11); g.lineTo(0, 6); g.lineTo(-11, 11); g.closePath(); g.fill(); g.restore();
       // words
       g.font = `700 ${FONT}px ${MONO}`; g.textAlign = "left";
@@ -509,6 +534,8 @@
         g.fillStyle = C.green; g.fillText(done, x, w.y);
         g.fillStyle = lock ? C.ink : "#cfe3d3"; g.fillText(rest, x + g.measureText(done).width, w.y);
       }
+      g.fillStyle = C.lime;
+      for (const p of pellets) { g.beginPath(); g.arc(p.x, p.y, 3.4, 0, 6.283); g.fill(); }
       for (const p of particles) { g.globalAlpha = Math.max(0, p.life * 1.6); g.fillStyle = p.color; g.fillRect(p.x, p.y, 3, 3); }
       g.globalAlpha = 1;
       // HUD
@@ -528,7 +555,7 @@
         const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
         if (state === "run") {
           update(dt);
-          for (const l of lasers) l.t -= dt; lasers = lasers.filter((l) => l.t > 0);
+          fly(dt);
           for (const s of stars) { s.y += s.z * 14 * dt; if (s.y > H) { s.y = 0; s.x = Math.random() * W; } }
         }
         for (const p of particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; }

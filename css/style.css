@@ -443,14 +443,14 @@ main,
 }
 .glitch:hover::before {
   opacity: .8;
-  color: #FFFFFF;
+  color: #A0ECD0;
   transform: translate(3px, -2px);
   clip-path: inset(0 0 55% 0);
   animation: gl 0.4s steps(2) infinite;
 }
 .glitch:hover::after {
   opacity: .8;
-  color: #204825;
+  color: #3A606E;
   transform: translate(-3px, 2px);
   clip-path: inset(50% 0 0 0);
   animation: gl 0.4s steps(2) infinite reverse;
